@@ -20,7 +20,11 @@ SECRET_KEY = config('SECRET_KEY', default='django-insecure-change-this-key')
 DEBUG = config('DEBUG', default=True, cast=bool)
 ALLOWED_HOSTS = ['*'] if DEBUG else [h.strip() for h in config('ALLOWED_HOSTS', default='localhost,127.0.0.1').split(',') if h.strip()]
 
-SITE_URL = config('SITE_URL', default='http://127.0.0.1:8000')
+RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
+SITE_URL = config('SITE_URL', default=f'https://{RENDER_EXTERNAL_HOSTNAME}' if RENDER_EXTERNAL_HOSTNAME else 'http://127.0.0.1:8000')
 
 _default_csrf_origins = [
     'https://*.lhr.life',
@@ -29,6 +33,8 @@ _default_csrf_origins = [
     'http://localhost:8000',
     'http://127.0.0.1:8000',
 ]
+if RENDER_EXTERNAL_HOSTNAME:
+    _default_csrf_origins.append(f'https://{RENDER_EXTERNAL_HOSTNAME}')
 if SITE_URL and SITE_URL not in _default_csrf_origins:
     _default_csrf_origins.append(SITE_URL.rstrip('/'))
 _env_csrf = config('CSRF_TRUSTED_ORIGINS', default='')
@@ -110,10 +116,16 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 ASGI_APPLICATION = 'config.asgi.application'
 
-# Database configuration (MySQL by default, SQLite fallback)
+# Database configuration (DATABASE_URL for Render/Cloud, or DB_ENGINE mysql/postgres/sqlite)
+DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
 DB_ENGINE = config('DB_ENGINE', default='sqlite')
 
-if DB_ENGINE == 'mysql':
+if DATABASE_URL:
+    import dj_database_url
+    DATABASES = {
+        'default': dj_database_url.parse(DATABASE_URL, conn_max_age=600, ssl_require=not DEBUG)
+    }
+elif DB_ENGINE == 'mysql':
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.mysql',
@@ -148,8 +160,8 @@ else:
     }
 
 # Redis / Channels
-REDIS_URL = config('REDIS_URL', default='redis://127.0.0.1:6379/0')
-USE_REDIS = config('USE_REDIS', default=bool(REDIS_URL), cast=bool)
+REDIS_URL = os.environ.get('REDIS_URL', '').strip() or config('REDIS_URL', default='')
+USE_REDIS = config('USE_REDIS', default=bool(os.environ.get('REDIS_URL', '').strip()), cast=bool)
 
 if USE_REDIS and REDIS_URL:
     CHANNEL_LAYERS = {
