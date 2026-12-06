@@ -81,7 +81,7 @@ def file_list_view(request):
         'Mobile App': ('#e0f2fe', '#0284c7'),
         'UI Design': ('#dcfce7', '#16a34a'),
         'Documentation': ('#f3e8ff', '#9333ea'),
-        'QA & Testing': ('#ffedd5', '#ea580c'),
+        'QA & Testing': ('#CCFBF1', '#0D9488'),
     }
 
     all_projects = Project.objects.all().order_by('name')

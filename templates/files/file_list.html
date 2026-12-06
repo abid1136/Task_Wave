@@ -66,7 +66,7 @@
     </a>
 
     <!-- Shared Files -->
-    <a href="{% url 'files:list' %}?type=shared" class="dash-kpi-card text-decoration-none {% if selected_type == 'shared' %}shadow-sm" style="border: 2px solid #ea580c !important; background-color: #fff7ed !important;{% endif %}" title="Filter Shared Files">
+    <a href="{% url 'files:list' %}?type=shared" class="dash-kpi-card text-decoration-none {% if selected_type == 'shared' %}shadow-sm" style="border: 2px solid #0D9488 !important; background-color: #F0FDFA !important;{% endif %}" title="Filter Shared Files">
       <div class="kpi-left-group">
         <div class="dash-kpi-icon icon-orange">
           <i class="ri-user-shared-line"></i>
@@ -161,7 +161,7 @@
       </button>
 
       <!-- Upload Files Button -->
-      <button type="button" class="btn-primary-tw shadow-sm" data-bs-toggle="modal" data-bs-target="#uploadFileModal" style="background-color: #ea580c; border: none; padding: 8px 16px; border-radius: 8px; color: #fff; font-weight: 600; font-size: 0.84rem; display: flex; align-items: center; gap: 6px; height: 38px;">
+      <button type="button" class="btn-primary-tw shadow-sm" data-bs-toggle="modal" data-bs-target="#uploadFileModal" style="background-color: #0D9488; border: none; padding: 8px 16px; border-radius: 8px; color: #fff; font-weight: 600; font-size: 0.84rem; display: flex; align-items: center; gap: 6px; height: 38px;">
         <i class="ri-upload-2-line"></i> Upload Files
       </button>
     </div>
@@ -171,14 +171,14 @@
   <div class="mb-4">
     <div class="d-flex align-items-center justify-content-between mb-3">
       <h6 class="fw-bold mb-0 text-dark" style="font-size: 0.95rem;">Project Folders</h6>
-      <a href="{% url 'files:list' %}" class="text-decoration-none fw-semibold" style="color: #ea580c; font-size: 0.78rem;">View All</a>
+      <a href="{% url 'files:list' %}" class="text-decoration-none fw-semibold" style="color: #0D9488; font-size: 0.78rem;">View All</a>
     </div>
     <div class="row g-3">
       {% for folder in project_folders %}
       <div class="col-md-auto" style="min-width: 190px; flex: 1;">
         <a href="{% url 'files:list' %}?project={{ folder.id }}" class="text-decoration-none">
           <div class="bg-white border rounded-3 p-3 shadow-sm h-100 folder-card {% if folder.is_selected %}border-orange{% endif %}"
-               style="border-color: {% if folder.is_selected %}#ea580c !important; background-color: #fff7ed;{% else %}#edf2f7 !important;{% endif %} transition: transform 0.15s ease, box-shadow 0.15s ease;">
+               style="border-color: {% if folder.is_selected %}#0D9488 !important; background-color: #F0FDFA;{% else %}#edf2f7 !important;{% endif %} transition: transform 0.15s ease, box-shadow 0.15s ease;">
             <div class="d-flex align-items-start justify-content-between mb-2">
               <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; background-color: {{ folder.bg_color }}; color: {{ folder.icon_color }}; font-size: 1.2rem;">
                 <i class="ri-folder-fill"></i>
@@ -232,7 +232,7 @@
                 <div class="text-center py-3">
                   <div class="mx-auto rounded d-flex align-items-center justify-content-center text-white mb-2"
                        style="width: 48px; height: 56px; border-radius: 8px; font-weight: 700; font-size: 0.85rem;
-                       {% if f.file_type == 'PDF' %}background-color: #ef4444;{% elif f.file_type == 'SQL' %}background-color: #0284c7;{% elif f.file_type == 'FIG' %}background-color: #9333ea;{% elif f.file_type == 'DOCX' %}background-color: #2563eb;{% elif f.file_type == 'XLSX' %}background-color: #16a34a;{% elif f.file_type == 'ZIP' %}background-color: #ea580c;{% else %}background-color: #0d9488;{% endif %}">
+                       {% if f.file_type == 'PDF' %}background-color: #ef4444;{% elif f.file_type == 'SQL' %}background-color: #0284c7;{% elif f.file_type == 'FIG' %}background-color: #9333ea;{% elif f.file_type == 'DOCX' %}background-color: #2563eb;{% elif f.file_type == 'XLSX' %}background-color: #16a34a;{% elif f.file_type == 'ZIP' %}background-color: #0D9488;{% else %}background-color: #0d9488;{% endif %}">
                     {{ f.file_type|default:'FILE' }}
                   </div>
                   <div class="fw-bold text-dark text-truncate mt-2" style="font-size: 0.82rem;" title="{{ f.name }}">{{ f.name }}</div>
@@ -293,7 +293,7 @@
                   <div class="d-flex align-items-center gap-2">
                     <div class="rounded d-flex align-items-center justify-content-center text-white"
                          style="width: 22px; height: 22px; border-radius: 4px; font-weight: 700; font-size: 0.62rem;
-                         {% if f.file_type == 'PDF' %}background-color: #ef4444;{% elif f.file_type == 'SQL' %}background-color: #0284c7;{% elif f.file_type == 'FIG' %}background-color: #9333ea;{% elif f.file_type == 'DOCX' %}background-color: #2563eb;{% elif f.file_type == 'XLSX' %}background-color: #16a34a;{% elif f.file_type == 'ZIP' %}background-color: #ea580c;{% else %}background-color: #0d9488;{% endif %}">
+                         {% if f.file_type == 'PDF' %}background-color: #ef4444;{% elif f.file_type == 'SQL' %}background-color: #0284c7;{% elif f.file_type == 'FIG' %}background-color: #9333ea;{% elif f.file_type == 'DOCX' %}background-color: #2563eb;{% elif f.file_type == 'XLSX' %}background-color: #16a34a;{% elif f.file_type == 'ZIP' %}background-color: #0D9488;{% else %}background-color: #0d9488;{% endif %}">
                       {{ f.file_type|default:'F'|slice:':3' }}
                     </div>
                     <span class="fw-semibold text-dark file-name-display">{{ f.name }}</span>
@@ -376,7 +376,7 @@
 
             {% for num in page_obj.paginator.page_range %}
               {% if num == page_obj.number %}
-                <button class="btn btn-sm px-2 py-1 text-white" style="background-color: #ea580c; border-radius: 6px; font-weight: 600;">{{ num }}</button>
+                <button class="btn btn-sm px-2 py-1 text-white" style="background-color: #0D9488; border-radius: 6px; font-weight: 600;">{{ num }}</button>
               {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
                 <a href="?page={{ num }}&type={{ selected_type }}&project={{ selected_project }}&file_type={{ selected_file_type }}&member={{ selected_member }}&q={{ q }}&view={{ view_mode }}&per_page={{ per_page }}" class="btn btn-sm btn-light border text-muted px-2 py-1" style="border-radius: 6px;">
                   {{ num }}
@@ -413,7 +413,7 @@
           </div>
           <div class="fw-bold text-dark text-truncate px-2" id="drawerFileName" style="font-size: 0.9rem;">API_Documentation.pdf</div>
           <div class="text-muted" id="drawerFileSize" style="font-size: 0.75rem;">2.4 MB</div>
-          <button type="button" class="btn w-100 text-white mt-3 shadow-sm" id="btnOpenPreviewModal" style="background-color: #ea580c; border-radius: 8px; font-weight: 600; font-size: 0.82rem; padding: 8px;">
+          <button type="button" class="btn w-100 text-white mt-3 shadow-sm" id="btnOpenPreviewModal" style="background-color: #0D9488; border-radius: 8px; font-weight: 600; font-size: 0.82rem; padding: 8px;">
             <i class="ri-eye-line me-1"></i> Open Preview
           </button>
         </div>
@@ -516,7 +516,7 @@
         </div>
         <div class="modal-footer border-top py-2 px-4" style="border-color: #edf2f7 !important;">
           <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal" style="border-radius: 6px;">Cancel</button>
-          <button type="submit" class="btn btn-sm text-white px-3" style="background-color: #ea580c; border-radius: 6px; font-weight: 600;">Upload Now</button>
+          <button type="submit" class="btn btn-sm text-white px-3" style="background-color: #0D9488; border-radius: 6px; font-weight: 600;">Upload Now</button>
         </div>
       </form>
     </div>
@@ -547,7 +547,7 @@
         </div>
         <div class="modal-footer border-top py-2 px-4" style="border-color: #edf2f7 !important;">
           <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal" style="border-radius: 6px;">Cancel</button>
-          <button type="submit" class="btn btn-sm text-white px-3" style="background-color: #ea580c; border-radius: 6px; font-weight: 600;">Create Folder</button>
+          <button type="submit" class="btn btn-sm text-white px-3" style="background-color: #0D9488; border-radius: 6px; font-weight: 600;">Create Folder</button>
         </div>
       </form>
     </div>
@@ -570,7 +570,7 @@
         </div>
         <div class="modal-footer border-top py-2 px-3" style="border-color: #edf2f7 !important;">
           <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-sm text-white px-3" style="background-color: #ea580c; font-weight: 600;">Save Name</button>
+          <button type="submit" class="btn btn-sm text-white px-3" style="background-color: #0D9488; font-weight: 600;">Save Name</button>
         </div>
       </form>
     </div>
@@ -603,7 +603,7 @@
         </div>
         <div class="modal-footer border-top py-2 px-3" style="border-color: #edf2f7 !important;">
           <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-sm text-white px-3" style="background-color: #ea580c; font-weight: 600;">Share Document</button>
+          <button type="submit" class="btn btn-sm text-white px-3" style="background-color: #0D9488; font-weight: 600;">Share Document</button>
         </div>
       </form>
     </div>
@@ -629,7 +629,7 @@
           <i class="ri-file-text-line d-block mb-3" style="font-size: 3rem; color: #94a3b8;"></i>
           <h6 class="fw-bold text-dark mb-1" id="previewModalFilename">API_Documentation.pdf</h6>
           <p class="text-muted mb-3" style="font-size: 0.8rem;">Click download to view the full file content.</p>
-          <a href="#" id="previewModalDirectLink" class="btn btn-sm text-white px-4 py-2" target="_blank" style="background-color: #ea580c; border-radius: 6px; font-weight: 600;">
+          <a href="#" id="previewModalDirectLink" class="btn btn-sm text-white px-4 py-2" target="_blank" style="background-color: #0D9488; border-radius: 6px; font-weight: 600;">
             Open in New Tab
           </a>
         </div>
@@ -675,7 +675,7 @@ document.addEventListener('DOMContentLoaded', function() {
     'FIG': '#9333ea',
     'DOCX': '#2563eb',
     'XLSX': '#16a34a',
-    'ZIP': '#ea580c',
+    'ZIP': '#0D9488',
     'PNG': '#0d9488',
     'JPG': '#0d9488',
   };

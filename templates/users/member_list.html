@@ -13,7 +13,7 @@
     </div>
     {% if is_admin %}
     <div>
-      <button class="btn text-white px-3 py-2 shadow-sm d-flex align-items-center gap-2" type="button" data-bs-toggle="modal" data-bs-target="#addMemberModal" style="background-color: #ea580c; border-radius: 8px; font-weight: 600; font-size: 0.85rem;">
+      <button class="btn text-white px-3 py-2 shadow-sm d-flex align-items-center gap-2" type="button" data-bs-toggle="modal" data-bs-target="#addMemberModal" style="background-color: #0D9488; border-radius: 8px; font-weight: 600; font-size: 0.85rem;">
         <i class="ri-add-line"></i> Add Member
       </button>
     </div>
@@ -271,7 +271,7 @@
 
         <!-- Tabs -->
         <div class="d-flex gap-3 border-bottom pb-2 mb-3 small fw-semibold" id="drawerTabHeaders">
-          <span class="drawer-tab active text-orange border-bottom border-2 border-warning pb-2" data-tab="overview" style="cursor: pointer; color: #ea580c !important;">Overview</span>
+          <span class="drawer-tab active text-orange border-bottom border-2 border-warning pb-2" data-tab="overview" style="cursor: pointer; color: #0D9488 !important;">Overview</span>
           <span class="drawer-tab text-muted pb-2" data-tab="tasks" style="cursor: pointer;">Tasks</span>
           <span class="drawer-tab text-muted pb-2" data-tab="projects" style="cursor: pointer;">Projects</span>
           <span class="drawer-tab text-muted pb-2" data-tab="activity" style="cursor: pointer;">Activity</span>
@@ -319,7 +319,7 @@
           <!-- Assigned Projects -->
           <div class="d-flex justify-content-between align-items-center mb-2">
             <h4 class="small fw-bold text-dark mb-0">Assigned Projects</h4>
-            <a href="{% url 'projects:project_list' %}" class="small text-decoration-none fw-semibold" style="color: #ea580c;">View All</a>
+            <a href="{% url 'projects:project_list' %}" class="small text-decoration-none fw-semibold" style="color: #0D9488;">View All</a>
           </div>
           <div class="d-flex flex-column gap-2 mb-4" id="drawerProjectsContainer">
             <div class="p-2 border rounded-2">
@@ -346,7 +346,7 @@
                 <span class="text-muted">40%</span>
               </div>
               <div class="project-box-progress-bar mt-1" style="height: 4px; margin-bottom: 0; background: #e2e8f0; border-radius: 2px; overflow: hidden;">
-                <div style="width: 40%; height: 100%; background-color: #f97316;"></div>
+                <div style="width: 40%; height: 100%; background-color: #14B8A6;"></div>
               </div>
             </div>
           </div>
@@ -389,7 +389,7 @@
           <button class="btn btn-sm btn-white border flex-grow-1 py-2 text-dark fw-medium" type="button" id="drawerActionEdit" style="border-radius: 8px; font-size: 0.84rem;">
             Edit Member
           </button>
-          <button class="btn btn-sm text-white flex-grow-1 py-2 fw-medium" type="button" id="drawerActionToggleStatus" style="background-color: #ea580c; border-radius: 8px; font-size: 0.84rem;">
+          <button class="btn btn-sm text-white flex-grow-1 py-2 fw-medium" type="button" id="drawerActionToggleStatus" style="background-color: #0D9488; border-radius: 8px; font-size: 0.84rem;">
             Deactivate
           </button>
         </div>
@@ -406,7 +406,7 @@
         {% csrf_token %}
         <div class="modal-header border-bottom pb-3">
           <div class="d-flex align-items-center gap-2">
-            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; background-color: #fff7ed; color: #ea580c;">
+            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; background-color: #F0FDFA; color: #0D9488;">
               <i class="ri-user-add-line"></i>
             </div>
             <h5 class="modal-title fw-bold text-dark fs-6" id="addMemberModalLabel">Add New Member</h5>
@@ -479,7 +479,7 @@
 
         <div class="modal-footer border-top p-3 bg-light" style="border-bottom-left-radius: 12px; border-bottom-right-radius: 12px;">
           <button type="button" class="btn btn-sm btn-white border px-3" data-bs-dismiss="modal" style="border-radius: 6px;">Cancel</button>
-          <button type="submit" class="btn btn-sm text-white px-3" style="background-color: #ea580c; border-radius: 6px; font-weight: 600;">Create Member</button>
+          <button type="submit" class="btn btn-sm text-white px-3" style="background-color: #0D9488; border-radius: 6px; font-weight: 600;">Create Member</button>
         </div>
       </form>
     </div>
@@ -494,7 +494,7 @@
         {% csrf_token %}
         <div class="modal-header border-bottom pb-3">
           <div class="d-flex align-items-center gap-2">
-            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; background-color: #fff7ed; color: #ea580c;">
+            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; background-color: #F0FDFA; color: #0D9488;">
               <i class="ri-edit-line"></i>
             </div>
             <h5 class="modal-title fw-bold text-dark fs-6" id="editMemberModalLabel">Edit Member Details</h5>
@@ -546,7 +546,7 @@
 
         <div class="modal-footer border-top p-3 bg-light" style="border-bottom-left-radius: 12px; border-bottom-right-radius: 12px;">
           <button type="button" class="btn btn-sm btn-white border px-3" data-bs-dismiss="modal" style="border-radius: 6px;">Cancel</button>
-          <button type="submit" class="btn btn-sm text-white px-3" style="background-color: #ea580c; border-radius: 6px; font-weight: 600;">Save Changes</button>
+          <button type="submit" class="btn btn-sm text-white px-3" style="background-color: #0D9488; border-radius: 6px; font-weight: 600;">Save Changes</button>
         </div>
       </form>
     </div>
@@ -555,7 +555,7 @@
 
 <style>
 .selected-row {
-  background-color: #fff7ed !important;
+  background-color: #F0FDFA !important;
 }
 .member-table-row:hover {
   background-color: #f8fafc;
@@ -678,7 +678,7 @@ document.addEventListener('DOMContentLoaded', function() {
       statusBadge.textContent = 'Active';
       statusBadge.className = 'priority-pill badge-low';
       actionToggleBtn.textContent = 'Deactivate';
-      actionToggleBtn.style.backgroundColor = '#ea580c';
+      actionToggleBtn.style.backgroundColor = '#0D9488';
     } else {
       statusText.innerHTML = '<span class="stat-green-dot me-1" style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; background-color: #ef4444;"></span>Offline • Inactive';
       statusText.style.color = '#ef4444';
@@ -791,7 +791,7 @@ document.addEventListener('DOMContentLoaded', function() {
       });
       this.classList.add('active', 'border-bottom', 'border-2', 'border-warning');
       this.classList.remove('text-muted');
-      this.style.color = '#ea580c';
+      this.style.color = '#0D9488';
 
       const target = this.dataset.tab;
       document.querySelectorAll('.drawer-tab-pane').forEach(p => p.classList.add('d-none'));

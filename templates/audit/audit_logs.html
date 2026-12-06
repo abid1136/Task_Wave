@@ -66,7 +66,7 @@
     </a>
 
     <!-- System Changes -->
-    <a href="{% url 'audit:logs' %}?type=system_changes" class="dash-kpi-card text-decoration-none {% if selected_type == 'system_changes' %}shadow-sm" style="border: 2px solid #ea580c !important; background-color: #fff7ed !important;{% endif %}" title="Filter System Changes">
+    <a href="{% url 'audit:logs' %}?type=system_changes" class="dash-kpi-card text-decoration-none {% if selected_type == 'system_changes' %}shadow-sm" style="border: 2px solid #0D9488 !important; background-color: #F0FDFA !important;{% endif %}" title="Filter System Changes">
       <div class="kpi-left-group">
         <div class="dash-kpi-icon icon-orange">
           <i class="ri-settings-3-line"></i>
@@ -156,7 +156,7 @@
       </a>
 
       <!-- Export Button -->
-      <a href="{% url 'audit:export_logs' %}?type={{ selected_type }}&user={{ selected_user }}&module={{ selected_module }}&action={{ selected_action }}&status={{ selected_status }}&start_date={{ start_date }}&end_date={{ end_date }}&q={{ q }}" class="btn text-white shadow-sm" style="background-color: #ea580c; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 0.84rem; display: flex; align-items: center; gap: 6px; height: 38px;" title="Export filtered logs to CSV">
+      <a href="{% url 'audit:export_logs' %}?type={{ selected_type }}&user={{ selected_user }}&module={{ selected_module }}&action={{ selected_action }}&status={{ selected_status }}&start_date={{ start_date }}&end_date={{ end_date }}&q={{ q }}" class="btn text-white shadow-sm" style="background-color: #0D9488; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 0.84rem; display: flex; align-items: center; gap: 6px; height: 38px;" title="Export filtered logs to CSV">
         <i class="ri-download-2-line"></i> Export
       </a>
     </div>
@@ -238,7 +238,7 @@
                   {% elif log.action == 'logged_in' %}
                     <span class="badge" style="background-color: #f1f5f9; color: #475569; font-weight: 500;">Logged In</span>
                   {% elif log.action == 'changed' %}
-                    <span class="badge" style="background-color: #ffedd5; color: #ea580c; font-weight: 500;">Changed</span>
+                    <span class="badge" style="background-color: #CCFBF1; color: #0D9488; font-weight: 500;">Changed</span>
                   {% else %}
                     <span class="badge bg-light text-secondary border font-weight-500">{{ log.action|capfirst }}</span>
                   {% endif %}
@@ -317,7 +317,7 @@
 
             {% for num in page_obj.paginator.page_range %}
               {% if num == page_obj.number %}
-                <button class="btn btn-sm px-2 py-1 text-white" style="background-color: #ea580c; border-radius: 6px; font-weight: 600;">{{ num }}</button>
+                <button class="btn btn-sm px-2 py-1 text-white" style="background-color: #0D9488; border-radius: 6px; font-weight: 600;">{{ num }}</button>
               {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
                 <a href="?page={{ num }}&type={{ selected_type }}&user={{ selected_user }}&module={{ selected_module }}&action={{ selected_action }}&status={{ selected_status }}&start_date={{ start_date }}&end_date={{ end_date }}&per_page={{ per_page }}" class="btn btn-sm btn-light border text-muted px-2 py-1" style="border-radius: 6px;">
                   {{ num }}
@@ -488,8 +488,8 @@ document.addEventListener('DOMContentLoaded', function() {
       drawerActionBadge.style.backgroundColor = '#fee2e2';
       drawerActionBadge.style.color = '#ef4444';
     } else if (actionLower === 'changed') {
-      drawerActionBadge.style.backgroundColor = '#ffedd5';
-      drawerActionBadge.style.color = '#ea580c';
+      drawerActionBadge.style.backgroundColor = '#CCFBF1';
+      drawerActionBadge.style.color = '#0D9488';
     } else {
       drawerActionBadge.style.backgroundColor = '#f1f5f9';
       drawerActionBadge.style.color = '#475569';

@@ -105,7 +105,7 @@ def reports_overview_view(request):
     if project_id and project_id.isdigit():
         projects_qs = projects_qs.filter(id=int(project_id))
 
-    color_palette = ['#10b981', '#3b82f6', '#ea580c', '#8b5cf6', '#ef4444', '#06b6d4', '#f59e0b']
+    color_palette = ['#10b981', '#3b82f6', '#0D9488', '#8b5cf6', '#ef4444', '#06b6d4', '#f59e0b']
     for idx, p in enumerate(projects_qs[:10]):
         p_tasks = p.tasks.all()
         p_total = p_tasks.count()

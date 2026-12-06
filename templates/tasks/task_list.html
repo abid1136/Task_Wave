@@ -13,7 +13,7 @@
     </div>
     {% if is_lead_or_above %}
     <div class="d-flex align-items-center gap-2">
-      <a href="{% url 'tasks:task_create' %}" class="btn-new-entity text-decoration-none shadow-sm d-flex align-items-center gap-1" style="background-color: #ea580c; color: white; border-radius: 8px; font-weight: 600; padding: 8px 16px;">
+      <a href="{% url 'tasks:task_create' %}" class="btn-new-entity text-decoration-none shadow-sm d-flex align-items-center gap-1" style="background-color: #0D9488; color: white; border-radius: 8px; font-weight: 600; padding: 8px 16px;">
         <i class="ri-add-line"></i> New Task
       </a>
     </div>
@@ -322,7 +322,7 @@
 
           {% for p in page_obj.paginator.page_range %}
             {% if p == page_obj.number %}
-              <button class="dash-page-btn active" type="button" style="background-color: #ea580c; border-color: #ea580c; color: white;">{{ p }}</button>
+              <button class="dash-page-btn active" type="button" style="background-color: #0D9488; border-color: #0D9488; color: white;">{{ p }}</button>
             {% elif p >= page_obj.number|add:'-2' and p <= page_obj.number|add:'2' %}
               <a href="?page={{ p }}&q={{ query }}&status={{ status_filter }}&priority={{ priority_filter }}&project={{ project_filter }}&assignee={{ assignee_filter }}&per_page={{ per_page }}{% if my_tasks %}&my_tasks=true{% endif %}" class="dash-page-btn text-decoration-none">{{ p }}</a>
             {% endif %}

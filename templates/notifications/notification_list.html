@@ -34,37 +34,37 @@
   <!-- Tabs Bar -->
   <div class="d-flex align-items-center gap-2 mb-4 flex-wrap">
     <a href="?tab=all&per_page={{ per_page }}" class="text-decoration-none">
-      <button class="cal-view-btn {% if current_tab == 'all' %}active{% endif %}" type="button" style="border-radius: 9999px; padding: 6px 16px; {% if current_tab == 'all' %}background-color: #ea580c; color: white; border-color: #ea580c;{% endif %}">
+      <button class="cal-view-btn {% if current_tab == 'all' %}active{% endif %}" type="button" style="border-radius: 9999px; padding: 6px 16px; {% if current_tab == 'all' %}background-color: #0D9488; color: white; border-color: #0D9488;{% endif %}">
         All <span class="badge {% if current_tab == 'all' %}bg-white text-dark{% else %}bg-light text-muted{% endif %} rounded-pill ms-1" style="font-size: 10px;">{{ total_count }}</span>
       </button>
     </a>
 
     <a href="?tab=tasks&per_page={{ per_page }}" class="text-decoration-none">
-      <button class="cal-view-btn {% if current_tab == 'tasks' %}active{% endif %}" type="button" style="border-radius: 9999px; padding: 6px 16px; {% if current_tab == 'tasks' %}background-color: #ea580c; color: white; border-color: #ea580c;{% endif %}">
+      <button class="cal-view-btn {% if current_tab == 'tasks' %}active{% endif %}" type="button" style="border-radius: 9999px; padding: 6px 16px; {% if current_tab == 'tasks' %}background-color: #0D9488; color: white; border-color: #0D9488;{% endif %}">
         Tasks <span class="badge {% if current_tab == 'tasks' %}bg-white text-dark{% else %}bg-light text-muted{% endif %} rounded-pill ms-1" style="font-size: 10px;">{{ tasks_count }}</span>
       </button>
     </a>
 
     <a href="?tab=projects&per_page={{ per_page }}" class="text-decoration-none">
-      <button class="cal-view-btn {% if current_tab == 'projects' %}active{% endif %}" type="button" style="border-radius: 9999px; padding: 6px 16px; {% if current_tab == 'projects' %}background-color: #ea580c; color: white; border-color: #ea580c;{% endif %}">
+      <button class="cal-view-btn {% if current_tab == 'projects' %}active{% endif %}" type="button" style="border-radius: 9999px; padding: 6px 16px; {% if current_tab == 'projects' %}background-color: #0D9488; color: white; border-color: #0D9488;{% endif %}">
         Projects <span class="badge {% if current_tab == 'projects' %}bg-white text-dark{% else %}bg-light text-muted{% endif %} rounded-pill ms-1" style="font-size: 10px;">{{ projects_count }}</span>
       </button>
     </a>
 
     <a href="?tab=messages&per_page={{ per_page }}" class="text-decoration-none">
-      <button class="cal-view-btn {% if current_tab == 'messages' %}active{% endif %}" type="button" style="border-radius: 9999px; padding: 6px 16px; {% if current_tab == 'messages' %}background-color: #ea580c; color: white; border-color: #ea580c;{% endif %}">
+      <button class="cal-view-btn {% if current_tab == 'messages' %}active{% endif %}" type="button" style="border-radius: 9999px; padding: 6px 16px; {% if current_tab == 'messages' %}background-color: #0D9488; color: white; border-color: #0D9488;{% endif %}">
         Messages <span class="badge {% if current_tab == 'messages' %}bg-white text-dark{% else %}bg-light text-muted{% endif %} rounded-pill ms-1" style="font-size: 10px;">{{ messages_count }}</span>
       </button>
     </a>
 
     <a href="?tab=system&per_page={{ per_page }}" class="text-decoration-none">
-      <button class="cal-view-btn {% if current_tab == 'system' %}active{% endif %}" type="button" style="border-radius: 9999px; padding: 6px 16px; {% if current_tab == 'system' %}background-color: #ea580c; color: white; border-color: #ea580c;{% endif %}">
+      <button class="cal-view-btn {% if current_tab == 'system' %}active{% endif %}" type="button" style="border-radius: 9999px; padding: 6px 16px; {% if current_tab == 'system' %}background-color: #0D9488; color: white; border-color: #0D9488;{% endif %}">
         <i class="ri-checkbox-circle-line me-1"></i> System <span class="badge {% if current_tab == 'system' %}bg-white text-dark{% else %}bg-light text-muted{% endif %} rounded-pill ms-1" style="font-size: 10px;">{{ system_count }}</span>
       </button>
     </a>
 
     <a href="?tab=mentions&per_page={{ per_page }}" class="text-decoration-none">
-      <button class="cal-view-btn {% if current_tab == 'mentions' %}active{% endif %}" type="button" style="border-radius: 9999px; padding: 6px 16px; {% if current_tab == 'mentions' %}background-color: #ea580c; color: white; border-color: #ea580c;{% endif %}">
+      <button class="cal-view-btn {% if current_tab == 'mentions' %}active{% endif %}" type="button" style="border-radius: 9999px; padding: 6px 16px; {% if current_tab == 'mentions' %}background-color: #0D9488; color: white; border-color: #0D9488;{% endif %}">
         Mentions <span class="badge {% if current_tab == 'mentions' %}bg-white text-dark{% else %}bg-light text-muted{% endif %} rounded-pill ms-1" style="font-size: 10px;">{{ mentions_count }}</span>
       </button>
     </a>
@@ -118,7 +118,7 @@
             <span class="text-muted small flex-shrink-0" style="font-size: 11px;">{{ n.time_str }}</span>
 
             {% if not n.is_read %}
-              <span class="header-notification-dot notif-dot flex-shrink-0" id="dot-{{ n.id }}" style="position: static; width: 8px; height: 8px; background-color: #ea580c;"></span>
+              <span class="header-notification-dot notif-dot flex-shrink-0" id="dot-{{ n.id }}" style="position: static; width: 8px; height: 8px; background-color: #0D9488;"></span>
             {% else %}
               <span class="notif-dot flex-shrink-0" id="dot-{{ n.id }}" style="width: 8px; height: 8px;"></span>
             {% endif %}
@@ -182,7 +182,7 @@
 
               {% for p in page_obj.paginator.page_range %}
                 {% if p == page_obj.number %}
-                  <button class="dash-page-btn active" type="button" style="background-color: #ea580c; border-color: #ea580c; color: white;">{{ p }}</button>
+                  <button class="dash-page-btn active" type="button" style="background-color: #0D9488; border-color: #0D9488; color: white;">{{ p }}</button>
                 {% elif p >= page_obj.number|add:'-2' and p <= page_obj.number|add:'2' %}
                   <a href="?tab={{ current_tab }}&per_page={{ per_page }}&page={{ p }}" class="dash-page-btn text-decoration-none">{{ p }}</a>
                 {% endif %}
@@ -240,7 +240,7 @@
       <div class="dash-card mb-4">
         <div class="dash-card-header d-flex justify-content-between align-items-center mb-3">
           <h3 class="dash-card-title mb-0">Recent Activity</h3>
-          <a href="{% url 'audit:logs' %}" class="dash-view-all text-decoration-none fw-semibold" style="color: #ea580c; font-size: 0.8rem;">View All</a>
+          <a href="{% url 'audit:logs' %}" class="dash-view-all text-decoration-none fw-semibold" style="color: #0D9488; font-size: 0.8rem;">View All</a>
         </div>
         <div class="d-flex flex-column gap-3">
           {% for act in recent_logs %}
@@ -276,7 +276,7 @@
               <div class="text-muted" style="font-size: 10px;">Receive notifications via email</div>
             </div>
             <div class="form-check form-switch">
-              <input class="form-check-input pref-toggle" type="checkbox" data-field="email_notifications" {% if preferences.email_notifications %}checked{% endif %} style="cursor: pointer; accent-color: #ea580c;">
+              <input class="form-check-input pref-toggle" type="checkbox" data-field="email_notifications" {% if preferences.email_notifications %}checked{% endif %} style="cursor: pointer; accent-color: #0D9488;">
             </div>
           </div>
           <div class="d-flex justify-content-between align-items-center">
@@ -285,7 +285,7 @@
               <div class="text-muted" style="font-size: 10px;">Show notifications in browser</div>
             </div>
             <div class="form-check form-switch">
-              <input class="form-check-input pref-toggle" type="checkbox" data-field="browser_notifications" {% if preferences.browser_notifications %}checked{% endif %} style="cursor: pointer; accent-color: #ea580c;">
+              <input class="form-check-input pref-toggle" type="checkbox" data-field="browser_notifications" {% if preferences.browser_notifications %}checked{% endif %} style="cursor: pointer; accent-color: #0D9488;">
             </div>
           </div>
           <div class="d-flex justify-content-between align-items-center">
@@ -294,7 +294,7 @@
               <div class="text-muted" style="font-size: 10px;">Notify about task changes</div>
             </div>
             <div class="form-check form-switch">
-              <input class="form-check-input pref-toggle" type="checkbox" data-field="task_updates" {% if preferences.task_updates %}checked{% endif %} style="cursor: pointer; accent-color: #ea580c;">
+              <input class="form-check-input pref-toggle" type="checkbox" data-field="task_updates" {% if preferences.task_updates %}checked{% endif %} style="cursor: pointer; accent-color: #0D9488;">
             </div>
           </div>
         </div>

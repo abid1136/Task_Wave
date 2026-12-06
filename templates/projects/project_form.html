@@ -18,7 +18,7 @@
         <a href="{% url 'projects:project_list' %}" class="btn btn-sm btn-white border px-3 py-2 text-dark bg-white" style="border-radius: 8px; font-weight: 500; font-size: 0.85rem; border-color: #e2e8f0 !important; text-decoration: none;">
           Cancel
         </a>
-        <button type="submit" id="btnSubmitProject" class="btn text-white px-3 py-2" style="background-color: #ea580c; border-radius: 8px; font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 6px;">
+        <button type="submit" id="btnSubmitProject" class="btn text-white px-3 py-2" style="background-color: #0D9488; border-radius: 8px; font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 6px;">
           <i class="ri-check-line"></i> {% if project %}Save Changes{% else %}Create Project{% endif %}
         </button>
       </div>
@@ -177,7 +177,7 @@
                 </div>
                 <h6 class="fw-bold mb-0 text-dark" style="font-size: 0.95rem;">Milestones (Optional)</h6>
               </div>
-              <button type="button" class="btn btn-sm btn-link text-decoration-none fw-semibold p-0" id="btnAddMilestone" style="color: #ea580c; font-size: 0.8rem;">
+              <button type="button" class="btn btn-sm btn-link text-decoration-none fw-semibold p-0" id="btnAddMilestone" style="color: #0D9488; font-size: 0.8rem;">
                 + Add Milestone
               </button>
             </div>
@@ -287,7 +287,7 @@
             <div class="mb-3">
               <label class="form-label text-dark fw-medium mb-1" style="font-size: 0.75rem;">Project Accent Color</label>
               <div class="d-flex align-items-center gap-2">
-                <input type="color" name="color" class="form-control form-control-color" value="{{ form.color.value|default:'#ea580c' }}" title="Choose project theme color" style="width: 44px; height: 32px; border-radius: 6px; padding: 2px;">
+                <input type="color" name="color" class="form-control form-control-color" value="{{ form.color.value|default:'#0D9488' }}" title="Choose project theme color" style="width: 44px; height: 32px; border-radius: 6px; padding: 2px;">
                 <span class="text-muted" style="font-size: 0.75rem;">Used on badges & charts</span>
               </div>
             </div>

@@ -15,7 +15,7 @@
 
   <!-- Navigation Tabs -->
   <div class="d-flex align-items-center gap-4 border-bottom mb-4 overflow-x-auto pb-1" style="border-color: #edf2f7 !important;">
-    <a href="javascript:void(0)" onclick="switchSettingsTab('general')" id="tabBtn-general" class="settings-tab-btn pb-2 text-decoration-none fw-semibold d-flex align-items-center gap-2 flex-shrink-0" style="color: #ea580c; border-bottom: 2px solid #ea580c; font-size: 0.84rem;">
+    <a href="javascript:void(0)" onclick="switchSettingsTab('general')" id="tabBtn-general" class="settings-tab-btn pb-2 text-decoration-none fw-semibold d-flex align-items-center gap-2 flex-shrink-0" style="color: #0D9488; border-bottom: 2px solid #0D9488; font-size: 0.84rem;">
       <i class="ri-settings-3-line"></i> General
     </a>
     <a href="{% url 'users:member_list' %}" class="settings-tab-btn pb-2 text-decoration-none text-muted d-flex align-items-center gap-2 flex-shrink-0" style="font-size: 0.84rem;" title="Manage users">
@@ -58,7 +58,7 @@
             <div class="bg-white border rounded-3 p-4 shadow-sm" style="border-color: #edf2f7 !important;">
               <div class="d-flex align-items-center justify-content-between mb-4">
                 <div class="d-flex align-items-center gap-3">
-                  <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; background-color: #ffedd5; color: #ea580c;">
+                  <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; background-color: #CCFBF1; color: #0D9488;">
                     <i class="ri-building-line" style="font-size: 1.1rem;"></i>
                   </div>
                   <div>
@@ -66,7 +66,7 @@
                     <div class="text-muted" style="font-size: 0.76rem;">Basic information about your organization.</div>
                   </div>
                 </div>
-                <button type="submit" class="btn text-white px-3 py-1" style="background-color: #ea580c; border-radius: 6px; font-weight: 600; font-size: 0.8rem;">Save Changes</button>
+                <button type="submit" class="btn text-white px-3 py-1" style="background-color: #0D9488; border-radius: 6px; font-weight: 600; font-size: 0.8rem;">Save Changes</button>
               </div>
 
               <div class="row g-4 align-items-center">
@@ -112,7 +112,7 @@
             <div class="bg-white border rounded-3 p-4 shadow-sm" style="border-color: #edf2f7 !important;">
               <div class="d-flex align-items-center justify-content-between mb-4">
                 <div class="d-flex align-items-center gap-3">
-                  <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; background-color: #ffedd5; color: #ea580c;">
+                  <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; background-color: #CCFBF1; color: #0D9488;">
                     <i class="ri-mail-line" style="font-size: 1.1rem;"></i>
                   </div>
                   <div>
@@ -120,7 +120,7 @@
                     <div class="text-muted" style="font-size: 0.76rem;">Configure email settings for notifications and system alerts.</div>
                   </div>
                 </div>
-                <button type="submit" class="btn text-white px-3 py-1" style="background-color: #ea580c; border-radius: 6px; font-weight: 600; font-size: 0.8rem;">Save Changes</button>
+                <button type="submit" class="btn text-white px-3 py-1" style="background-color: #0D9488; border-radius: 6px; font-weight: 600; font-size: 0.8rem;">Save Changes</button>
               </div>
 
               <div class="row g-3">
@@ -216,7 +216,7 @@
                     <i class="ri-shield-keyhole-line text-muted"></i>
                     <span class="text-dark">Create Backup</span>
                   </div>
-                  <button type="button" onclick="triggerCreateBackup()" id="backupNowBtn" class="btn btn-sm text-white px-3 py-1" style="background-color: #ea580c; border-radius: 6px; font-weight: 600; font-size: 0.76rem;">Backup Now</button>
+                  <button type="button" onclick="triggerCreateBackup()" id="backupNowBtn" class="btn btn-sm text-white px-3 py-1" style="background-color: #0D9488; border-radius: 6px; font-weight: 600; font-size: 0.76rem;">Backup Now</button>
                 </div>
 
                 <div class="d-flex align-items-center justify-content-between">
@@ -321,7 +321,7 @@
                   <div class="text-muted" style="font-size: 0.76rem;">Configure authentication security, session policies, and brute-force protection.</div>
                 </div>
               </div>
-              <button type="submit" class="btn text-white px-3 py-1" style="background-color: #ea580c; border-radius: 6px; font-weight: 600; font-size: 0.8rem;">Save Security</button>
+              <button type="submit" class="btn text-white px-3 py-1" style="background-color: #0D9488; border-radius: 6px; font-weight: 600; font-size: 0.8rem;">Save Security</button>
             </div>
 
             <div class="d-flex flex-column gap-3">
@@ -434,7 +434,7 @@
                   <div class="text-muted" style="font-size: 0.76rem;">Customize the visual themes, branding palette, and typography of TaskWave.</div>
                 </div>
               </div>
-              <button type="submit" class="btn text-white px-3 py-1" style="background-color: #ea580c; border-radius: 6px; font-weight: 600; font-size: 0.8rem;">Save Appearance</button>
+              <button type="submit" class="btn text-white px-3 py-1" style="background-color: #0D9488; border-radius: 6px; font-weight: 600; font-size: 0.8rem;">Save Appearance</button>
             </div>
 
             <div class="row g-3">
@@ -450,8 +450,8 @@
               <div class="col-md-6">
                 <label class="form-label text-muted mb-1" style="font-size: 0.75rem;">Primary Brand Color</label>
                 <div class="d-flex align-items-center gap-2">
-                  <input type="color" name="primary_color" id="primaryColorPicker" value="{{ settings.primary_color|default:'#ea580c' }}" class="form-control form-control-color form-control-sm" style="width: 44px; height: 32px;" onchange="document.getElementById('primaryColorHex').value = this.value">
-                  <input type="text" id="primaryColorHex" class="form-control form-control-sm" value="{{ settings.primary_color|default:'#ea580c' }}" style="font-size: 0.8rem;" onkeyup="document.getElementById('primaryColorPicker').value = this.value">
+                  <input type="color" name="primary_color" id="primaryColorPicker" value="{{ settings.primary_color|default:'#0D9488' }}" class="form-control form-control-color form-control-sm" style="width: 44px; height: 32px;" onchange="document.getElementById('primaryColorHex').value = this.value">
+                  <input type="text" id="primaryColorHex" class="form-control form-control-sm" value="{{ settings.primary_color|default:'#0D9488' }}" style="font-size: 0.8rem;" onkeyup="document.getElementById('primaryColorPicker').value = this.value">
                 </div>
               </div>
 
@@ -496,7 +496,7 @@
           <div class="bg-white border rounded-3 p-4 shadow-sm" style="border-color: #edf2f7 !important;">
             <h6 class="fw-bold mb-3 text-dark" style="font-size: 0.95rem;">Live Theme Preview</h6>
             <div class="p-3 border rounded bg-light text-center">
-              <div class="badge px-3 py-2 text-white mb-2" id="previewBadge" style="background-color: {{ settings.primary_color|default:'#ea580c' }}; font-size: 0.85rem;">TaskWave Brand</div>
+              <div class="badge px-3 py-2 text-white mb-2" id="previewBadge" style="background-color: {{ settings.primary_color|default:'#0D9488' }}; font-size: 0.85rem;">TaskWave Brand</div>
               <p class="text-muted small mb-0">Changes apply instantly across navigation, buttons, and badges.</p>
             </div>
           </div>
@@ -556,7 +556,7 @@
                 <div class="fw-semibold text-dark" style="font-size: 0.85rem;">Full Database SQL Backup</div>
                 <div class="text-muted" style="font-size: 0.74rem;">Generate snapshot for disaster recovery.</div>
               </div>
-              <button type="button" onclick="triggerCreateBackup()" class="btn btn-sm text-white px-3" style="background-color: #ea580c;">Backup Now</button>
+              <button type="button" onclick="triggerCreateBackup()" class="btn btn-sm text-white px-3" style="background-color: #0D9488;">Backup Now</button>
             </div>
           </div>
         </div>
@@ -591,7 +591,7 @@
             <div class="text-muted" style="font-size: 0.76rem;">Connect TaskWave with third-party tools and external services.</div>
           </div>
         </div>
-        <button type="button" onclick="showAppToast('Webhook management dialog opened.')" class="btn text-white px-3 py-1" style="background-color: #ea580c; border-radius: 6px; font-weight: 600; font-size: 0.8rem;"><i class="ri-add-line me-1"></i>Add Webhook</button>
+        <button type="button" onclick="showAppToast('Webhook management dialog opened.')" class="btn text-white px-3 py-1" style="background-color: #0D9488; border-radius: 6px; font-weight: 600; font-size: 0.8rem;"><i class="ri-add-line me-1"></i>Add Webhook</button>
       </div>
 
       <div class="row g-3">
@@ -667,7 +667,7 @@
     <div class="bg-white border rounded-3 p-4 shadow-sm" style="border-color: #edf2f7 !important;">
       <div class="d-flex align-items-center justify-content-between mb-4">
         <h6 class="fw-bold mb-0 text-dark" style="font-size: 0.95rem;"><i class="ri-folder-settings-line me-2 text-warning"></i>Project & Workflow Defaults</h6>
-        <button type="button" onclick="showAppToast('Project default settings saved!')" class="btn text-white px-3 py-1" style="background-color: #ea580c; border-radius: 6px; font-weight: 600; font-size: 0.8rem;">Save Settings</button>
+        <button type="button" onclick="showAppToast('Project default settings saved!')" class="btn text-white px-3 py-1" style="background-color: #0D9488; border-radius: 6px; font-weight: 600; font-size: 0.8rem;">Save Settings</button>
       </div>
 
       <div class="row g-3">
@@ -709,7 +709,7 @@
     <div class="bg-white border rounded-3 p-4 shadow-sm" style="border-color: #edf2f7 !important;">
       <div class="d-flex align-items-center justify-content-between mb-4">
         <h6 class="fw-bold mb-0 text-dark" style="font-size: 0.95rem;"><i class="ri-notification-3-line me-2 text-danger"></i>Notification Preferences</h6>
-        <button type="button" onclick="showAppToast('Notification preferences saved successfully!')" class="btn text-white px-3 py-1" style="background-color: #ea580c; border-radius: 6px; font-weight: 600; font-size: 0.8rem;">Save Preferences</button>
+        <button type="button" onclick="showAppToast('Notification preferences saved successfully!')" class="btn text-white px-3 py-1" style="background-color: #0D9488; border-radius: 6px; font-weight: 600; font-size: 0.8rem;">Save Preferences</button>
       </div>
 
       <div class="d-flex flex-column gap-3">
@@ -795,8 +795,8 @@ function switchSettingsTab(tabName) {
   // Highlight active button
   const activeBtn = document.getElementById(`tabBtn-${tabName}`);
   if (activeBtn) {
-    activeBtn.style.color = '#ea580c';
-    activeBtn.style.borderBottom = '2px solid #ea580c';
+    activeBtn.style.color = '#0D9488';
+    activeBtn.style.borderBottom = '2px solid #0D9488';
     activeBtn.className = 'settings-tab-btn pb-2 text-decoration-none fw-semibold d-flex align-items-center gap-2 flex-shrink-0';
   }
 

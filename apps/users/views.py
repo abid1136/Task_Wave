@@ -379,7 +379,7 @@ def roles_list_view(request):
 
     # Visual configuration for roles
     role_meta = {
-        'Administrator': ('ri-vip-crown-line', '#ffedd5', '#ea580c', 48),
+        'Administrator': ('ri-vip-crown-line', '#CCFBF1', '#0D9488', 48),
         'Project Manager': ('ri-user-shared-line', '#f3e8ff', '#9333ea', 32),
         'Team Lead': ('ri-user-star-line', '#dcfce7', '#16a34a', 28),
         'Employee': ('ri-user-3-line', '#e0f2fe', '#0284c7', 16),

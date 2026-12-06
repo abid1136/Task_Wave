@@ -58,7 +58,7 @@ def dashboard_view(request):
                 'time_class': 'text-orange',
                 'priority': 'Medium',
                 'priority_class': 'badge-medium',
-                'bar_color': '#f97316'
+                'bar_color': '#14B8A6'
             },
             {
                 'title': 'API Testing & Integration',
@@ -114,7 +114,7 @@ def dashboard_view(request):
             },
             {
                 'icon': 'ri-arrow-left-right-line',
-                'icon_bg': '#f97316',
+                'icon_bg': '#14B8A6',
                 'title': 'Task status changed',
                 'subtitle': 'Backend Development → In Progress',
                 'time': '2 hours ago'
@@ -140,7 +140,7 @@ def dashboard_view(request):
             {
                 'initials': 'RK',
                 'avatar': 'img/avatars/rahul_kumar.jpg',
-                'avatar_bg': '#ea580c',
+                'avatar_bg': '#0D9488',
                 'name': 'Rahul Kumar',
                 'role': 'Frontend Developer',
                 'completed': 8,

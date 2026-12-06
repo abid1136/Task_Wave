@@ -130,7 +130,7 @@
       <div class="bg-white border rounded-3 p-3 shadow-sm h-100" style="border-color: #edf2f7 !important;">
         <div class="d-flex align-items-center justify-content-between mb-3">
           <h6 class="fw-bold mb-0 text-dark" style="font-size: 0.95rem;">Roles</h6>
-          <button type="button" class="btn btn-sm text-white px-2 py-1" id="btnFocusCreateRole" style="background-color: #ea580c; border-radius: 6px; font-weight: 600; font-size: 0.76rem;">
+          <button type="button" class="btn btn-sm text-white px-2 py-1" id="btnFocusCreateRole" style="background-color: #0D9488; border-radius: 6px; font-weight: 600; font-size: 0.76rem;">
             + Create Role
           </button>
         </div>
@@ -150,7 +150,7 @@
                data-role-active="{{ r.is_active|yesno:'true,false' }}"
                data-role-perms='{{ r.permissions_codenames_json|safe }}'
                data-role-count="{{ r.permissions_count }}"
-               style="cursor: pointer; transition: all 0.15s ease; {% if forloop.first %}background-color: #fff7ed; border-color: #ffedd5 !important;{% else %}background-color: #fff; border-color: #edf2f7 !important;{% endif %}">
+               style="cursor: pointer; transition: all 0.15s ease; {% if forloop.first %}background-color: #F0FDFA; border-color: #CCFBF1 !important;{% else %}background-color: #fff; border-color: #edf2f7 !important;{% endif %}">
             <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; background-color: {{ r.icon_bg }}; color: {{ r.icon_color }}; flex-shrink: 0; font-size: 1.1rem;">
               <i class="{{ r.icon }}"></i>
             </div>
@@ -204,7 +204,7 @@
               <button type="button" class="btn btn-sm btn-white border px-2 py-1 text-secondary" id="btnCopyPerms" data-bs-toggle="modal" data-bs-target="#copyPermsModal" style="font-size: 0.74rem; border-radius: 6px;">
                 <i class="ri-file-copy-line me-1"></i> Copy Permissions
               </button>
-              <button type="button" class="btn btn-sm text-white px-3 py-1 shadow-sm" id="btnSavePermissions" style="background-color: #ea580c; border-radius: 6px; font-weight: 600; font-size: 0.76rem;">
+              <button type="button" class="btn btn-sm text-white px-3 py-1 shadow-sm" id="btnSavePermissions" style="background-color: #0D9488; border-radius: 6px; font-weight: 600; font-size: 0.76rem;">
                 <i class="ri-save-line me-1"></i> Save
               </button>
             </div>
@@ -273,7 +273,7 @@
 
         <div class="d-flex align-items-center justify-content-between pt-3 border-top mt-3" style="border-color: #edf2f7 !important;">
           <span class="text-muted" style="font-size: 0.72rem;">Selected: <strong id="selectedPermsCount">0</strong> permissions</span>
-          <button type="button" class="btn btn-sm text-white px-3 py-1" id="btnSavePermissionsBottom" style="background-color: #ea580c; border-radius: 6px; font-weight: 600; font-size: 0.78rem;">
+          <button type="button" class="btn btn-sm text-white px-3 py-1" id="btnSavePermissionsBottom" style="background-color: #0D9488; border-radius: 6px; font-weight: 600; font-size: 0.78rem;">
             <i class="ri-save-line me-1"></i> Save Permissions
           </button>
         </div>
@@ -318,7 +318,7 @@
                 {% for mod in modules %}
                 <div class="border rounded p-2 d-flex align-items-center justify-content-between module-choice-row"
                      id="modChoiceRow-{{ mod.slug }}"
-                     style="font-size: 0.8rem; cursor: pointer; transition: all 0.15s ease; {% if forloop.counter <= 3 %}background-color: #fff7ed; border-color: #fed7aa !important;{% endif %}">
+                     style="font-size: 0.8rem; cursor: pointer; transition: all 0.15s ease; {% if forloop.counter <= 3 %}background-color: #F0FDFA; border-color: #99F6E4 !important;{% endif %}">
                   <label class="d-flex align-items-center gap-2 mb-0" style="cursor: pointer; width: 100%;">
                     <input type="checkbox" name="module_permissions" value="{{ mod.name }}" class="form-check-input new-role-mod-cb" {% if forloop.counter <= 3 %}checked{% endif %}>
                     <i class="{{ mod.icon }} text-muted"></i>
@@ -333,7 +333,7 @@
 
           <div class="d-flex align-items-center justify-content-end gap-2 pt-3 border-top mt-3" style="border-color: #edf2f7 !important;">
             <button type="reset" class="btn btn-sm btn-light border px-3 py-1" id="btnCancelCreate" style="border-radius: 6px; font-size: 0.8rem;">Cancel</button>
-            <button type="submit" class="btn btn-sm text-white px-3 py-1 shadow-sm" style="background-color: #ea580c; border-radius: 6px; font-weight: 600; font-size: 0.8rem;">
+            <button type="submit" class="btn btn-sm text-white px-3 py-1 shadow-sm" style="background-color: #0D9488; border-radius: 6px; font-weight: 600; font-size: 0.8rem;">
               Create Role
             </button>
           </div>
@@ -349,7 +349,7 @@
     <div class="modal-content border-0 shadow">
       <div class="modal-header border-bottom py-3 px-4" style="border-color: #edf2f7 !important;">
         <div class="d-flex align-items-center gap-2">
-          <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; background-color: #ffedd5; color: #ea580c;">
+          <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; background-color: #CCFBF1; color: #0D9488;">
             <i class="ri-user-settings-line"></i>
           </div>
           <div>
@@ -385,7 +385,7 @@
                   <td class="text-muted">{{ forloop.counter }}</td>
                   <td><span class="badge bg-light text-dark border">{{ p.module }}</span></td>
                   <td class="fw-medium text-dark">{{ p.name }}</td>
-                  <td><code style="font-size: 0.72rem; color: #ea580c;">{{ p.codename }}</code></td>
+                  <td><code style="font-size: 0.72rem; color: #0D9488;">{{ p.codename }}</code></td>
                   <td class="text-muted" style="font-size: 0.74rem;">{{ p.description|default:"Standard module action permission" }}</td>
                 </tr>
                 {% endfor %}
@@ -398,7 +398,7 @@
         <span class="text-muted" style="font-size: 0.75rem;">Showing {{ total_permissions }} system permissions</span>
         <div class="d-flex gap-2">
           <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal" style="border-radius: 6px; font-size: 0.8rem;">Close</button>
-          <button type="button" class="btn btn-sm text-white px-3" id="btnGrantAllFromModal" style="background-color: #ea580c; border-radius: 6px; font-size: 0.8rem; font-weight: 600;">
+          <button type="button" class="btn btn-sm text-white px-3" id="btnGrantAllFromModal" style="background-color: #0D9488; border-radius: 6px; font-size: 0.8rem; font-weight: 600;">
             Grant All to Active Role
           </button>
         </div>
@@ -486,7 +486,7 @@
       </div>
       <div class="modal-footer border-top py-2 px-3" style="border-color: #edf2f7 !important;">
         <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal" style="border-radius: 6px; font-size: 0.8rem;">Cancel</button>
-        <button type="button" class="btn btn-sm text-white px-3" id="btnConfirmCopyPerms" style="background-color: #ea580c; border-radius: 6px; font-weight: 600; font-size: 0.8rem;">
+        <button type="button" class="btn btn-sm text-white px-3" id="btnConfirmCopyPerms" style="background-color: #0D9488; border-radius: 6px; font-weight: 600; font-size: 0.8rem;">
           Apply & Copy
         </button>
       </div>
@@ -544,8 +544,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     card.classList.add('active-role');
-    card.style.backgroundColor = '#fff7ed';
-    card.style.borderColor = '#ffedd5';
+    card.style.backgroundColor = '#F0FDFA';
+    card.style.borderColor = '#CCFBF1';
 
     currentRoleId = card.getAttribute('data-role-id');
     currentRoleName = card.getAttribute('data-role-name');
@@ -868,7 +868,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const targetRow = document.getElementById(`matrixRow-${slug}`);
         if (targetRow) {
           targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          targetRow.style.backgroundColor = '#fed7aa';
+          targetRow.style.backgroundColor = '#99F6E4';
           setTimeout(() => { targetRow.style.backgroundColor = ''; }, 2000);
         }
       }, 350);
@@ -1014,8 +1014,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function updateModuleChoiceStyle(row, isChecked) {
     if (isChecked) {
-      row.style.backgroundColor = '#fff7ed';
-      row.style.borderColor = '#fed7aa';
+      row.style.backgroundColor = '#F0FDFA';
+      row.style.borderColor = '#99F6E4';
     } else {
       row.style.backgroundColor = '#fff';
       row.style.borderColor = '#edf2f7';

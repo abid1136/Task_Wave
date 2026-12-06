@@ -16,7 +16,7 @@
         <i class="ri-calendar-line text-muted"></i> Schedule Report
       </button>
       <div class="dropdown">
-        <button class="btn-primary-tw dropdown-toggle" type="button" id="generateReportDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #ea580c; border: none; padding: 8px 18px; border-radius: 8px; color: #fff; font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 6px;">
+        <button class="btn-primary-tw dropdown-toggle" type="button" id="generateReportDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #0D9488; border: none; padding: 8px 18px; border-radius: 8px; color: #fff; font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 6px;">
           <i class="ri-add-line" style="font-size: 1.05rem;"></i> Generate Report
         </button>
         <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" aria-labelledby="generateReportDropdown">
@@ -34,8 +34,8 @@
 
   <!-- Navigation Tabs -->
   <div class="d-flex align-items-center gap-4 border-bottom mb-4 overflow-auto" style="border-color: #edf2f7 !important;">
-    <a href="?tab=overview" class="pb-2 text-decoration-none d-flex align-items-center gap-2 {% if active_tab == 'overview' or not active_tab %}fw-semibold text-dark border-bottom border-2 border-danger{% else %}text-muted{% endif %}" style="font-size: 0.86rem; {% if active_tab == 'overview' or not active_tab %}border-bottom-color: #ea580c !important; color: #0f172a !important;{% endif %}">
-      <i class="ri-bar-chart-2-line" style="color: #ea580c;"></i> Overview
+    <a href="?tab=overview" class="pb-2 text-decoration-none d-flex align-items-center gap-2 {% if active_tab == 'overview' or not active_tab %}fw-semibold text-dark border-bottom border-2 border-danger{% else %}text-muted{% endif %}" style="font-size: 0.86rem; {% if active_tab == 'overview' or not active_tab %}border-bottom-color: #0D9488 !important; color: #0f172a !important;{% endif %}">
+      <i class="ri-bar-chart-2-line" style="color: #0D9488;"></i> Overview
     </a>
     <a href="{% url 'tasks:task_list' %}" class="pb-2 text-decoration-none text-muted d-flex align-items-center gap-2" style="font-size: 0.86rem;" title="View all tasks">
       <i class="ri-file-list-3-line"></i> Task Reports
@@ -225,7 +225,7 @@
             <div class="bg-white border rounded-3 p-3 shadow-sm h-100" style="border-color: #edf2f7 !important;">
               <div class="d-flex align-items-center justify-content-between mb-3">
                 <h6 class="fw-bold mb-0 text-dark" style="font-size: 0.95rem;">Project Progress Report</h6>
-                <a href="{% url 'projects:project_list' %}" class="dash-view-all text-decoration-none small" style="color: #ea580c; font-size: 0.78rem; font-weight: 600;">View All</a>
+                <a href="{% url 'projects:project_list' %}" class="dash-view-all text-decoration-none small" style="color: #0D9488; font-size: 0.78rem; font-weight: 600;">View All</a>
               </div>
               <div class="table-responsive">
                 <table class="table align-middle mb-0" style="font-size: 0.8rem;">
@@ -295,7 +295,7 @@
             <div class="bg-white border rounded-3 p-3 shadow-sm h-100" style="border-color: #edf2f7 !important;">
               <div class="d-flex align-items-center justify-content-between mb-3">
                 <h6 class="fw-bold mb-0 text-dark" style="font-size: 0.95rem;">Member Performance Report</h6>
-                <a href="{% url 'users:member_list' %}" class="dash-view-all text-decoration-none small" style="color: #ea580c; font-size: 0.78rem; font-weight: 600;">View All</a>
+                <a href="{% url 'users:member_list' %}" class="dash-view-all text-decoration-none small" style="color: #0D9488; font-size: 0.78rem; font-weight: 600;">View All</a>
               </div>
               <div class="table-responsive">
                 <table class="table align-middle mb-0" style="font-size: 0.8rem;">
@@ -357,7 +357,7 @@
             <div class="bg-white border rounded-3 p-3 shadow-sm h-100" style="border-color: #edf2f7 !important;">
               <div class="d-flex align-items-center justify-content-between mb-2">
                 <h6 class="fw-bold mb-0 text-dark" style="font-size: 0.95rem;">Overtime Report</h6>
-                <a href="{% url 'overtime:list' %}" class="dash-view-all text-decoration-none small" style="color: #ea580c; font-size: 0.78rem; font-weight: 600;">View All</a>
+                <a href="{% url 'overtime:list' %}" class="dash-view-all text-decoration-none small" style="color: #0D9488; font-size: 0.78rem; font-weight: 600;">View All</a>
               </div>
 
               <!-- Mini summary row -->
@@ -464,7 +464,7 @@
                 </select>
               </div>
             </div>
-            <button type="submit" class="btn w-100 text-white" style="background-color: #ea580c; border-radius: 8px; font-weight: 600; font-size: 0.84rem; padding: 8px;">
+            <button type="submit" class="btn w-100 text-white" style="background-color: #0D9488; border-radius: 8px; font-weight: 600; font-size: 0.84rem; padding: 8px;">
               <i class="ri-filter-3-line me-1"></i> Apply Filters
             </button>
           </form>
@@ -474,7 +474,7 @@
         <div class="bg-white border rounded-3 p-3 shadow-sm" style="border-color: #edf2f7 !important;">
           <div class="d-flex align-items-center justify-content-between mb-3">
             <h6 class="fw-bold mb-0 text-dark" style="font-size: 0.95rem;">Recent Reports</h6>
-            <a href="{% url 'reports:export_tasks' %}" class="text-decoration-none fw-semibold" style="color: #ea580c; font-size: 0.78rem;" title="Download all reports">View All</a>
+            <a href="{% url 'reports:export_tasks' %}" class="text-decoration-none fw-semibold" style="color: #0D9488; font-size: 0.78rem;" title="Download all reports">View All</a>
           </div>
           <div class="d-flex flex-column gap-3">
             <a href="{% url 'reports:export_tasks' %}" class="d-flex align-items-center justify-content-between text-decoration-none text-dark hover-bg-light p-1 rounded">
@@ -509,7 +509,7 @@
 
             <a href="{% url 'reports:export_projects' %}" class="d-flex align-items-center justify-content-between text-decoration-none text-dark hover-bg-light p-1 rounded">
               <div class="d-flex align-items-center gap-2">
-                <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; background-color: #ffedd5; color: #ea580c;">
+                <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; background-color: #CCFBF1; color: #0D9488;">
                   <i class="ri-folder-line" style="font-size: 0.9rem;"></i>
                 </div>
                 <div>
@@ -600,7 +600,7 @@
           </div>
           <div class="d-flex justify-content-end gap-2 pt-2">
             <button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">Cancel</button>
-            <button type="submit" class="btn btn-sm text-white" style="background-color: #ea580c;">Save Schedule</button>
+            <button type="submit" class="btn btn-sm text-white" style="background-color: #0D9488;">Save Schedule</button>
           </div>
         </form>
       </div>
@@ -703,7 +703,7 @@ document.addEventListener('DOMContentLoaded', function() {
         labels: deptLabels,
         datasets: [{
           data: deptData,
-          backgroundColor: ['#3b82f6', '#f472b6', '#a855f7', '#fb923c', '#4ade80', '#38bdf8'],
+          backgroundColor: ['#3b82f6', '#f472b6', '#a855f7', '#2DD4BF', '#4ade80', '#38bdf8'],
           borderRadius: 6,
           barThickness: 24
         }]
