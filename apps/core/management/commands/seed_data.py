@@ -120,8 +120,8 @@ class Command(BaseCommand):
         default_pwd = 'TaskWave2026!'
         users_seed = [
             ('admin@taskwave.io', 'Md', 'Abid', 'Administrator', 'Engineering', 'EMP-001', ''),
-            ('junaid@taskwave.io', 'Junaid', '', 'Project Manager', 'Product Management', 'EMP-002', ''),
-            ('maaz.saqlain@taskwave.io', 'Maaz', 'Saqlain', 'Team Lead', 'Engineering', 'EMP-003', ''),
+            ('junaid@taskwave.io', 'Junaid', '', 'Employee', 'Product Management', 'EMP-002', ''),
+            ('maaz.saqlain@taskwave.io', 'Maaz', 'Saqlain', 'Employee', 'Engineering', 'EMP-003', ''),
             ('ibrar.ansari@taskwave.io', 'Ibrar', 'Ansari', 'Employee', 'UI/UX Design', 'EMP-004', ''),
             ('abu.hasan@taskwave.io', 'Abu', 'Hasan', 'Employee', 'Quality Assurance', 'EMP-005', ''),
         ]
@@ -150,8 +150,6 @@ class Command(BaseCommand):
 
         departments['Engineering'].head = users['admin@taskwave.io']
         departments['Engineering'].save()
-        departments['Product Management'].head = users['junaid@taskwave.io']
-        departments['Product Management'].save()
 
         # 5. Task Categories
         cat_data = [

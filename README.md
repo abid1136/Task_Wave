@@ -139,8 +139,8 @@ Default password for newly seeded accounts: `TaskWave2026!`
 | Name | Role | Email | Access Scope |
 |---|---|---|---|
 | **Md Abid** | **Administrator** | `admin@taskwave.io` | Full administrative access, audit logs, user provisioning, system settings |
-| **Junaid** | **Project Manager** | `junaid@taskwave.io` | Project creation, task assignment, review decisions, department overviews |
-| **Maaz Saqlain** | **Team Lead** | `maaz.saqlain@taskwave.io` | Task management, Kanban, review workflows, meeting scheduling |
+| **Junaid** | **Employee** | `junaid@taskwave.io` | Task execution, subtask checklists, work submission, overtime filing |
+| **Maaz Saqlain** | **Employee** | `maaz.saqlain@taskwave.io` | Task execution, subtask checklists, work submission, overtime filing |
 | **Ibrar Ansari** | **Employee** | `ibrar.ansari@taskwave.io` | Task execution, subtask checklists, work submission, overtime filing |
 | **Abu Hasan** | **Employee** | `abu.hasan@taskwave.io` | Task execution, QA testing, overtime filing |
 
