@@ -58,12 +58,16 @@
     <a href="{% url 'messaging:inbox' %}" class="sidebar-link {% if 'messages' in request.path %}active{% endif %}">
       <i class="ri-message-3-line"></i>
       <span>Messages</span>
-      <span class="sidebar-badge-red">{{ unread_messages_count|default:"3" }}</span>
+      {% if unread_messages_count > 0 %}
+      <span class="sidebar-badge-red">{{ unread_messages_count }}</span>
+      {% endif %}
     </a>
     <a href="{% url 'notifications:list' %}" class="sidebar-link {% if 'notifications' in request.path %}active{% endif %}">
       <i class="ri-notification-3-line"></i>
       <span>Notifications</span>
-      <span class="sidebar-badge-red">{{ unread_notifications_count|default:"5" }}</span>
+      {% if unread_notifications_count > 0 %}
+      <span class="sidebar-badge-red">{{ unread_notifications_count }}</span>
+      {% endif %}
     </a>
     <a href="{% url 'analytics:dashboard' %}" class="sidebar-link {% if 'analytics' in request.path %}active{% endif %}">
       <i class="ri-bar-chart-2-line"></i>
