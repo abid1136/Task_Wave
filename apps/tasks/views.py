@@ -11,6 +11,7 @@ from apps.tasks.models import (
 )
 from apps.tasks.forms import TaskForm, SubtaskForm, TaskCommentForm, TaskSubmissionForm, TaskReviewForm
 from apps.projects.models import Project
+from apps.departments.models import Department
 from apps.users.models import User
 from apps.audit.middleware import log_activity
 
