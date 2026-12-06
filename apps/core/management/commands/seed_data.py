@@ -190,47 +190,60 @@ class Command(BaseCommand):
             if email != 'admin@taskwave.io':
                 ProjectMember.objects.get_or_create(project=project, user=u, defaults={'role': 'member'})
 
+        old_seed_titles = [
+            'Finalize Q1 Sprint Roadmap', 'Coordinate Team Resource Plan', 'Future: Q1 Retrospective & Planning',
+            'Optimize Database Query Indexes', 'Implement API Rate Limiting', 'Future: Automated Backup Verification',
+            'Refine Kanban Card Spacing', 'Design Empty State Illustrations', 'Future: Dark Mode Contrast Audit',
+            'Run Auth Security Regression Suite', 'Verify CSV Export Formatting', 'Future: Load Testing Before Launch',
+        ]
+        if Task.objects.filter(project=project, title='Finalize Q1 Sprint Roadmap').exists():
+            Task.objects.filter(project=project, title__in=old_seed_titles).delete()
+            Task.objects.filter(project=project).delete()
+
         if Task.objects.count() == 0:
             tasks_per_employee = {
-                'junaid@taskwave.io': [
-                    ('Finalize Q1 Sprint Roadmap', 'Define sprint milestones and deliverable targets.', 'completed', 'high', -3),
-                    ('Coordinate Team Resource Plan', 'Align weekly capacity across engineering and QA.', 'submitted', 'medium', 2),
-                    ('Prepare Client Progress Deck', 'Compile milestone status and velocity metrics.', 'in_progress', 'high', 7),
-                    ('Future: Q1 Retrospective & Planning', 'Schedule and prepare agenda for next quarter.', 'assigned', 'medium', 21),
-                ],
-                'maaz.saqlain@taskwave.io': [
-                    ('Optimize Database Query Indexes', 'Add composite indexes for task and project lookups.', 'completed', 'high', -2),
-                    ('Implement API Rate Limiting', 'Protect authentication and REST endpoints.', 'submitted', 'high', 3),
-                    ('Build Real-Time Notification Hook', 'Trigger instant alerts on task status transitions.', 'in_progress', 'medium', 9),
-                    ('Future: Automated Backup Verification', 'Add scheduled integrity check for SQL backups.', 'assigned', 'high', 18),
-                ],
-                'ibrar.ansari@taskwave.io': [
-                    ('Apply Ocean Teal Theme Tokens', 'Update primary brand colors across UI components.', 'completed', 'medium', -1),
-                    ('Refine Kanban Card Spacing', 'Polish responsive layout for mobile and tablet.', 'submitted', 'medium', 4),
-                    ('Design Empty State Illustrations', 'Create clean empty-state graphics for modules.', 'in_progress', 'low', 10),
-                    ('Future: Dark Mode Contrast Audit', 'Verify WCAG AA contrast ratios for dark theme.', 'assigned', 'medium', 24),
-                ],
-                'abu.hasan@taskwave.io': [
-                    ('Run Auth Security Regression Suite', 'Verify open-redirect and SSO production guards.', 'completed', 'urgent', -1),
-                    ('Verify CSV Export Formatting', 'Validate task and overtime report CSV outputs.', 'submitted', 'medium', 3),
-                    ('Test Role-Based Access Boundaries', 'Verify Employee permissions across all views.', 'in_progress', 'high', 8),
-                    ('Future: Load Testing Before Launch', 'Simulate concurrent users on ASGI/Daphne.', 'assigned', 'high', 19),
-                ],
+                'junaid@taskwave.io': (
+                    'Prepare Client Progress Deck',
+                    'Compile milestone status and velocity metrics.',
+                    'in_progress',
+                    'high',
+                    7,
+                ),
+                'maaz.saqlain@taskwave.io': (
+                    'Build Real-Time Notification Hook',
+                    'Trigger instant alerts on task status transitions.',
+                    'submitted',
+                    'high',
+                    5,
+                ),
+                'ibrar.ansari@taskwave.io': (
+                    'Apply Ocean Teal Theme Tokens',
+                    'Update primary brand colors across UI components.',
+                    'completed',
+                    'medium',
+                    -1,
+                ),
+                'abu.hasan@taskwave.io': (
+                    'Test Role-Based Access Boundaries',
+                    'Verify Employee permissions across all modules.',
+                    'assigned',
+                    'high',
+                    4,
+                ),
             }
 
-            for email, task_list in tasks_per_employee.items():
+            for email, (title, desc, status, prio, offset_days) in tasks_per_employee.items():
                 emp = users[email]
-                for title, desc, status, prio, offset_days in task_list:
-                    t = Task.objects.create(
-                        title=title,
-                        description=desc,
-                        project=project,
-                        created_by=admin_user,
-                        status=status,
-                        priority=prio,
-                        due_date=today + timedelta(days=offset_days),
-                    )
-                    TaskAssignee.objects.create(task=t, user=emp)
+                t = Task.objects.create(
+                    title=title,
+                    description=desc,
+                    project=project,
+                    created_by=admin_user,
+                    status=status,
+                    priority=prio,
+                    due_date=today + timedelta(days=offset_days),
+                )
+                TaskAssignee.objects.create(task=t, user=emp)
 
             future_kanban_tasks = [
                 ('Future: Mobile Push Notifications', 'Integrate FCM/APNs alerts for task assignments.', 'low', 28),
