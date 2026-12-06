@@ -11,10 +11,18 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
 
 django_asgi_app = get_asgi_application()
 
-from apps.messaging.routing import websocket_urlpatterns as chat_ws
-from apps.notifications.routing import websocket_urlpatterns as notif_ws
+websocket_urlpatterns = []
+try:
+    from apps.messaging.routing import websocket_urlpatterns as chat_ws
+    websocket_urlpatterns += chat_ws
+except ImportError:
+    pass
 
-websocket_urlpatterns = chat_ws + notif_ws
+try:
+    from apps.notifications.routing import websocket_urlpatterns as notif_ws
+    websocket_urlpatterns += notif_ws
+except ImportError:
+    pass
 
 application = ProtocolTypeRouter({
     'http': django_asgi_app,
