@@ -27,14 +27,14 @@
         <a href="{% if task.id %}{% url 'tasks:task_delete' task.id %}{% else %}#{% endif %}" class="btn btn-outline-danger fw-medium px-3 py-2" style="border-radius: 8px;">
           <i class="ri-delete-bin-line me-1"></i>Delete Task
         </a>
-        <button type="submit" form="taskForm" class="btn text-white fw-medium px-3 py-2" style="background-color: #b45309; border-radius: 8px;">
+        <button type="submit" form="taskForm" class="btn text-white fw-medium px-3 py-2" style="background-color: #0D9488; border-radius: 8px;">
           <i class="ri-check-line me-1"></i>Save Changes
         </button>
       {% else %}
         <a href="{% url 'tasks:task_list' %}" class="btn bg-white border text-dark fw-medium px-3 py-2" style="border-radius: 8px;">
           Cancel
         </a>
-        <button type="submit" form="taskForm" class="btn text-white fw-medium px-3 py-2" style="background-color: #b45309; border-radius: 8px;">
+        <button type="submit" form="taskForm" class="btn text-white fw-medium px-3 py-2" style="background-color: #0D9488; border-radius: 8px;">
           <i class="ri-check-line me-1"></i>Create Task
         </button>
       {% endif %}
@@ -59,119 +59,68 @@
           <!-- Task Title -->
           <div class="mb-3">
             <label class="form-label small fw-semibold text-dark mb-1">Task Title <span class="text-danger">*</span></label>
-            <input type="text" name="title" class="form-control" style="border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13.5px;" value="{% if task.title %}{{ task.title }}{% elif is_edit %}API documentation and testing{% else %}Design and implement user authentication module{% endif %}" required>
+            <input type="text" name="title" class="form-control" style="border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13.5px;" placeholder="Enter task title..." value="{{ task.title|default:'' }}" required>
           </div>
 
           <!-- Task Description -->
           <div class="mb-3">
             <label class="form-label small fw-semibold text-dark mb-1">Task Description <span class="text-danger">*</span></label>
-            <!-- Rich toolbar mock -->
-            <div class="d-flex align-items-center gap-2 p-2 border border-bottom-0 bg-light" style="border-top-left-radius: 8px; border-top-right-radius: 8px; border-color: #e2e8f0 !important;">
-              <select class="form-select form-select-sm border-0 bg-transparent text-secondary fw-medium" style="width: auto; font-size: 12px;">
-                <option>Normal</option>
-                <option>Heading 1</option>
-                <option>Heading 2</option>
-              </select>
-              <div class="vr" style="height: 16px;"></div>
-              <button type="button" class="btn btn-sm text-secondary p-0 px-1 border-0 fw-bold">B</button>
-              <button type="button" class="btn btn-sm text-secondary p-0 px-1 border-0 fst-italic">I</button>
-              <button type="button" class="btn btn-sm text-secondary p-0 px-1 border-0 text-decoration-underline">U</button>
-              <div class="vr" style="height: 16px;"></div>
-              <button type="button" class="btn btn-sm text-secondary p-0 px-1 border-0"><i class="ri-list-unordered"></i></button>
-              <button type="button" class="btn btn-sm text-secondary p-0 px-1 border-0"><i class="ri-list-ordered"></i></button>
-              <div class="vr" style="height: 16px;"></div>
-              <button type="button" class="btn btn-sm text-secondary p-0 px-1 border-0"><i class="ri-link"></i></button>
-              <button type="button" class="btn btn-sm text-secondary p-0 px-1 border-0"><i class="ri-image-line"></i></button>
-              <button type="button" class="btn btn-sm text-secondary p-0 px-1 border-0"><i class="ri-code-line"></i></button>
-              <button type="button" class="btn btn-sm text-secondary p-0 px-1 border-0"><i class="ri-expand-diagonal-line"></i></button>
-            </div>
-            <textarea name="description" class="form-control border-top-0" rows="6" style="border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; border-color: #e2e8f0; font-size: 13.5px; line-height: 1.6;">{% if task.description %}{{ task.description }}{% elif is_edit %}Create complete API documentation for the backend services and perform testing for all endpoints.
-• Endpoint URL and method
-• Request parameters
-• Response examples
-• Error handling
-• Authentication details
-• Test all endpoints using Postman and document the test results.{% else %}Design and implement a secure user authentication module with the following features:
-• User login and logout
-• Password encryption
-• Role-based access control
-• Session management
-• Proper error handling and validation
-• Write reusable and clean code with comments{% endif %}</textarea>
+            <textarea name="description" class="form-control" rows="5" style="border-radius: 8px; border-color: #e2e8f0; font-size: 13.5px; line-height: 1.6;" placeholder="Describe task requirements and deliverables...">{{ task.description|default:'' }}</textarea>
           </div>
 
           <!-- Project / Department / Task Category Row -->
           <div class="row g-3 mb-3">
             <div class="col-md-4">
               <label class="form-label small fw-semibold text-dark mb-1">Project <span class="text-danger">*</span></label>
-              <select name="project" class="form-select" style="border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13.5px;">
-                <option selected>TaskWave (Main System)</option>
-                <option>College Portal</option>
-                <option>Mobile App Development</option>
-                <option>Internal Tools</option>
+              <select name="project" class="form-select" style="border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13.5px;" required>
+                <option value="">Select Project</option>
+                {% for p in projects %}
+                <option value="{{ p.id }}" {% if task.project_id == p.id or forloop.first and not task.project_id %}selected{% endif %}>{{ p.name }}</option>
+                {% endfor %}
               </select>
             </div>
             <div class="col-md-4">
-              <label class="form-label small fw-semibold text-dark mb-1">Department <span class="text-danger">*</span></label>
+              <label class="form-label small fw-semibold text-dark mb-1">Department</label>
               <select name="department" class="form-select" style="border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13.5px;">
-                <option selected>Development</option>
-                <option>Design</option>
-                <option>Quality Assurance</option>
-                <option>DevOps</option>
+                <option value="">Select Department</option>
+                {% for d in departments %}
+                <option value="{{ d.id }}" {% if task.department_id == d.id %}selected{% endif %}>{{ d.name }}</option>
+                {% endfor %}
               </select>
             </div>
             <div class="col-md-4">
               <label class="form-label small fw-semibold text-dark mb-1">Task Category</label>
               <select name="category" class="form-select" style="border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13.5px;">
-                <option selected>Backend Development</option>
-                <option>Frontend Development</option>
-                <option>UI/UX Design</option>
-                <option>Testing & QA</option>
+                <option value="">Select Category</option>
+                {% for c in categories %}
+                <option value="{{ c.id }}" {% if task.category_id == c.id %}selected{% endif %}>{{ c.name }}</option>
+                {% endfor %}
               </select>
             </div>
           </div>
 
           <!-- Priority / Status / Dates Row -->
           <div class="row g-3">
-            <div class="{% if is_edit or task.id %}col-md-2{% else %}col-md-3{% endif %}">
+            <div class="col-md-3">
               <label class="form-label small fw-semibold text-dark mb-1">Priority <span class="text-danger">*</span></label>
               <select name="priority" class="form-select" style="border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13.5px;">
-                <option selected value="high">⚑ High</option>
-                <option value="medium">⚑ Medium</option>
-                <option value="low">⚑ Low</option>
+                <option value="high" {% if task.priority == 'high' %}selected{% endif %}>High</option>
+                <option value="medium" {% if not task.priority or task.priority == 'medium' %}selected{% endif %}>Medium</option>
+                <option value="low" {% if task.priority == 'low' %}selected{% endif %}>Low</option>
+                <option value="urgent" {% if task.priority == 'urgent' %}selected{% endif %}>Urgent</option>
               </select>
             </div>
-            {% if is_edit or task.id %}
             <div class="col-md-3">
-              <label class="form-label small fw-semibold text-dark mb-1">Status <span class="text-danger">*</span></label>
-              <select name="status" class="form-select" style="border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13.5px;">
-                <option selected value="in_progress">● In Progress</option>
-                <option value="todo">● To Do</option>
-                <option value="review">● Under Review</option>
-                <option value="completed">● Completed</option>
-              </select>
+              <label class="form-label small fw-semibold text-dark mb-1">Start Date</label>
+              <input type="date" name="start_date" class="form-control" value="{{ task.start_date|date:'Y-m-d'|default:'' }}" style="border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13.5px;">
             </div>
-            {% endif %}
-            <div class="{% if is_edit or task.id %}col-md-2{% else %}col-md-3{% endif %}">
-              <label class="form-label small fw-semibold text-dark mb-1">Start Date <span class="text-danger">*</span></label>
-              <div class="input-group">
-                <span class="input-group-text bg-white border-end-0 text-muted" style="border-radius: 8px 0 0 8px; border: 1px solid #e2e8f0;"><i class="ri-calendar-line"></i></span>
-                <input type="text" name="start_date" class="form-control border-start-0" value="12 Oct 2026" style="border-radius: 0 8px 8px 0; border: 1px solid #e2e8f0; font-size: 13.5px;">
-              </div>
+            <div class="col-md-3">
+              <label class="form-label small fw-semibold text-dark mb-1">Due Date</label>
+              <input type="date" name="due_date" class="form-control" value="{{ task.due_date|date:'Y-m-d'|default:'' }}" style="border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13.5px;">
             </div>
-            <div class="{% if is_edit or task.id %}col-md-2{% else %}col-md-3{% endif %}">
-              <label class="form-label small fw-semibold text-dark mb-1">Due Date <span class="text-danger">*</span></label>
-              <div class="input-group">
-                <span class="input-group-text bg-white border-end-0 text-muted" style="border-radius: 8px 0 0 8px; border: 1px solid #e2e8f0;"><i class="ri-calendar-line"></i></span>
-                <input type="text" name="due_date" class="form-control border-start-0" value="{% if is_edit or task.id %}14 Oct 2026{% else %}18 Oct 2026{% endif %}" style="border-radius: 0 8px 8px 0; border: 1px solid #e2e8f0; font-size: 13.5px;">
-              </div>
-            </div>
-            <div class="{% if is_edit or task.id %}col-md-3{% else %}col-md-3{% endif %}">
+            <div class="col-md-3">
               <label class="form-label small fw-semibold text-dark mb-1">Estimated Hours</label>
-              <div class="input-group">
-                <span class="input-group-text bg-white border-end-0 text-muted" style="border-radius: 8px 0 0 8px; border: 1px solid #e2e8f0;"><i class="ri-time-line"></i></span>
-                <input type="number" name="estimated_hours" class="form-control border-start-0" value="{% if is_edit or task.id %}8{% else %}16{% endif %}" style="border-radius: 0 8px 8px 0; border: 1px solid #e2e8f0; font-size: 13.5px;">
-              </div>
+              <input type="number" step="0.5" name="estimated_hours" class="form-control" placeholder="e.g. 8" value="{{ task.estimated_hours|default:'' }}" style="border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13.5px;">
             </div>
           </div>
         </div>
@@ -195,122 +144,21 @@
           <div class="text-muted small mb-3">Break down the task into smaller subtasks.</div>
           {% endif %}
 
-          {% if is_edit or task.id %}
-          <div class="d-flex align-items-center gap-3 mb-3">
-            <div class="progress flex-grow-1" style="height: 6px; background-color: #f1f5f9; border-radius: 999px;">
-              <div class="progress-bar bg-success" style="width: 60%; border-radius: 999px;"></div>
-            </div>
-            <span class="small fw-bold text-secondary">60%</span>
-          </div>
-          {% endif %}
-
           <div class="d-flex flex-column gap-2">
-            {% if is_edit or task.id %}
+            {% if task.id %}
+              {% for sub in task.subtasks.all %}
               <div class="d-flex align-items-center justify-content-between p-2 border rounded-3 bg-white">
                 <div class="d-flex align-items-center gap-2">
-                  <i class="ri-draggable text-muted"></i>
-                  <input class="form-check-input mt-0" type="checkbox" checked style="border-color: #cbd5e1;">
-                  <span class="small text-dark fw-medium">Create API endpoint list</span>
+                  <input class="form-check-input mt-0" type="checkbox" {% if sub.is_completed %}checked{% endif %} disabled style="border-color: #cbd5e1;">
+                  <span class="small text-dark fw-medium">{{ sub.title }}</span>
                 </div>
-                <div class="d-flex align-items-center gap-3 text-muted small">
-                  <span><i class="ri-calendar-line me-1"></i>12 Oct 2026</span>
-                  <i class="ri-pencil-line cursor-pointer"></i>
-                  <i class="ri-close-line cursor-pointer"></i>
-                </div>
+                <span class="text-muted small">{{ sub.due_date|date:'d M Y'|default:'' }}</span>
               </div>
-              <div class="d-flex align-items-center justify-content-between p-2 border rounded-3 bg-white">
-                <div class="d-flex align-items-center gap-2">
-                  <i class="ri-draggable text-muted"></i>
-                  <input class="form-check-input mt-0" type="checkbox" checked style="border-color: #cbd5e1;">
-                  <span class="small text-dark fw-medium">Write request/response examples</span>
-                </div>
-                <div class="d-flex align-items-center gap-3 text-muted small">
-                  <span><i class="ri-calendar-line me-1"></i>13 Oct 2026</span>
-                  <i class="ri-pencil-line cursor-pointer"></i>
-                  <i class="ri-close-line cursor-pointer"></i>
-                </div>
-              </div>
-              <div class="d-flex align-items-center justify-content-between p-2 border rounded-3 bg-white">
-                <div class="d-flex align-items-center gap-2">
-                  <i class="ri-draggable text-muted"></i>
-                  <input class="form-check-input mt-0" type="checkbox" checked style="border-color: #cbd5e1;">
-                  <span class="small text-dark fw-medium">Test all endpoints</span>
-                </div>
-                <div class="d-flex align-items-center gap-3 text-muted small">
-                  <span><i class="ri-calendar-line me-1"></i>13 Oct 2026</span>
-                  <i class="ri-pencil-line cursor-pointer"></i>
-                  <i class="ri-close-line cursor-pointer"></i>
-                </div>
-              </div>
-              <div class="d-flex align-items-center justify-content-between p-2 border rounded-3 bg-white">
-                <div class="d-flex align-items-center gap-2">
-                  <i class="ri-draggable text-muted"></i>
-                  <input class="form-check-input mt-0" type="checkbox" style="border-color: #cbd5e1;">
-                  <span class="small text-dark fw-medium">Add error handling documentation</span>
-                </div>
-                <div class="d-flex align-items-center gap-3 text-muted small">
-                  <span><i class="ri-calendar-line me-1"></i>14 Oct 2026</span>
-                  <i class="ri-pencil-line cursor-pointer"></i>
-                  <i class="ri-close-line cursor-pointer"></i>
-                </div>
-              </div>
-              <div class="d-flex align-items-center justify-content-between p-2 border rounded-3 bg-white">
-                <div class="d-flex align-items-center gap-2">
-                  <i class="ri-draggable text-muted"></i>
-                  <input class="form-check-input mt-0" type="checkbox" style="border-color: #cbd5e1;">
-                  <span class="small text-dark fw-medium">Review and finalize documentation</span>
-                </div>
-                <div class="d-flex align-items-center gap-3 text-muted small">
-                  <span><i class="ri-calendar-line me-1"></i>14 Oct 2026</span>
-                  <i class="ri-pencil-line cursor-pointer"></i>
-                  <i class="ri-close-line cursor-pointer"></i>
-                </div>
-              </div>
+              {% empty %}
+              <div class="text-muted small py-2">No subtasks added yet. You can add subtasks after creating the task.</div>
+              {% endfor %}
             {% else %}
-              <div class="d-flex align-items-center justify-content-between p-2 border rounded-3 bg-white">
-                <div class="d-flex align-items-center gap-2">
-                  <i class="ri-draggable text-muted"></i>
-                  <input class="form-check-input mt-0" type="checkbox" style="border-color: #cbd5e1;">
-                  <span class="small text-dark fw-medium">Design database schema for users</span>
-                </div>
-                <div class="d-flex align-items-center gap-3 text-muted small">
-                  <span><i class="ri-calendar-line me-1"></i>12 Oct 2026</span>
-                  <i class="ri-close-line cursor-pointer"></i>
-                </div>
-              </div>
-              <div class="d-flex align-items-center justify-content-between p-2 border rounded-3 bg-white">
-                <div class="d-flex align-items-center gap-2">
-                  <i class="ri-draggable text-muted"></i>
-                  <input class="form-check-input mt-0" type="checkbox" style="border-color: #cbd5e1;">
-                  <span class="small text-dark fw-medium">Implement login functionality</span>
-                </div>
-                <div class="d-flex align-items-center gap-3 text-muted small">
-                  <span><i class="ri-calendar-line me-1"></i>14 Oct 2026</span>
-                  <i class="ri-close-line cursor-pointer"></i>
-                </div>
-              </div>
-              <div class="d-flex align-items-center justify-content-between p-2 border rounded-3 bg-white">
-                <div class="d-flex align-items-center gap-2">
-                  <i class="ri-draggable text-muted"></i>
-                  <input class="form-check-input mt-0" type="checkbox" style="border-color: #cbd5e1;">
-                  <span class="small text-dark fw-medium">Add role-based access control</span>
-                </div>
-                <div class="d-flex align-items-center gap-3 text-muted small">
-                  <span><i class="ri-calendar-line me-1"></i>15 Oct 2026</span>
-                  <i class="ri-close-line cursor-pointer"></i>
-                </div>
-              </div>
-              <div class="d-flex align-items-center justify-content-between p-2 border rounded-3 bg-white">
-                <div class="d-flex align-items-center gap-2">
-                  <i class="ri-draggable text-muted"></i>
-                  <input class="form-check-input mt-0" type="checkbox" style="border-color: #cbd5e1;">
-                  <span class="small text-dark fw-medium">Test authentication flow</span>
-                </div>
-                <div class="d-flex align-items-center gap-3 text-muted small">
-                  <span><i class="ri-calendar-line me-1"></i>17 Oct 2026</span>
-                  <i class="ri-close-line cursor-pointer"></i>
-                </div>
-              </div>
+              <div class="text-muted small py-2">You can add subtasks from the task detail page after creating this task.</div>
             {% endif %}
           </div>
         </div>
@@ -413,70 +261,23 @@
 
           <!-- Member List -->
           <div class="d-flex flex-column gap-3">
-            <!-- Member 1: Rahul Kumar -->
+            {% for u in users %}
             <div class="d-flex align-items-center justify-content-between">
               <div class="d-flex align-items-center gap-2">
-                <input class="form-check-input mt-0" type="checkbox" name="assignees" value="1" checked style="border-color: #cbd5e1;">
-                <img src="{% static 'img/avatars/rahul_kumar.jpg' %}" class="rounded-circle" style="width: 32px; height: 32px; object-fit: cover;">
+                <input class="form-check-input mt-0" type="checkbox" name="assignees" value="{{ u.id }}" {% if current_assignee_ids and u.id in current_assignee_ids %}checked{% endif %} style="border-color: #cbd5e1;">
+                <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width: 32px; height: 32px; background-color: #0D9488; font-size: 12px;">
+                  {{ u.first_name|slice:":1"|upper }}{{ u.last_name|slice:":1"|upper }}
+                </div>
                 <div>
-                  <div class="fw-semibold text-dark small">Rahul Kumar</div>
-                  <div class="text-muted" style="font-size: 11px;">Software Developer</div>
+                  <div class="fw-semibold text-dark small">{{ u.get_full_name }}</div>
+                  <div class="text-muted" style="font-size: 11px;">{{ u.role.name|default:'Employee' }}</div>
                 </div>
               </div>
-              <span class="badge text-success bg-transparent p-0 small fw-normal"><i class="ri-checkbox-blank-circle-fill me-1" style="font-size: 7px; color: #10b981;"></i>Available</span>
+              <span class="badge text-success bg-transparent p-0 small fw-normal"><i class="ri-checkbox-blank-circle-fill me-1" style="font-size: 7px; color: #10b981;"></i>Active</span>
             </div>
-
-            <!-- Member 2: Priya Singh -->
-            <div class="d-flex align-items-center justify-content-between">
-              <div class="d-flex align-items-center gap-2">
-                <input class="form-check-input mt-0" type="checkbox" name="assignees" value="2" checked style="border-color: #cbd5e1;">
-                <img src="{% static 'img/avatars/priya_singh.jpg' %}" class="rounded-circle" style="width: 32px; height: 32px; object-fit: cover;">
-                <div>
-                  <div class="fw-semibold text-dark small">Priya Singh</div>
-                  <div class="text-muted" style="font-size: 11px;">UI/UX Designer</div>
-                </div>
-              </div>
-              <span class="badge text-success bg-transparent p-0 small fw-normal"><i class="ri-checkbox-blank-circle-fill me-1" style="font-size: 7px; color: #10b981;"></i>Available</span>
-            </div>
-
-            <!-- Member 3: Aman Sharma -->
-            <div class="d-flex align-items-center justify-content-between">
-              <div class="d-flex align-items-center gap-2">
-                <input class="form-check-input mt-0" type="checkbox" name="assignees" value="3" style="border-color: #cbd5e1;">
-                <img src="{% static 'img/avatars/aman_sharma.jpg' %}" class="rounded-circle" style="width: 32px; height: 32px; object-fit: cover;">
-                <div>
-                  <div class="fw-semibold text-dark small">Aman Sharma</div>
-                  <div class="text-muted" style="font-size: 11px;">Software Developer</div>
-                </div>
-              </div>
-              <span class="badge text-success bg-transparent p-0 small fw-normal"><i class="ri-checkbox-blank-circle-fill me-1" style="font-size: 7px; color: #10b981;"></i>Available</span>
-            </div>
-
-            <!-- Member 4: Neha Tiwari -->
-            <div class="d-flex align-items-center justify-content-between">
-              <div class="d-flex align-items-center gap-2">
-                <input class="form-check-input mt-0" type="checkbox" name="assignees" value="4" style="border-color: #cbd5e1;">
-                <img src="{% static 'img/avatars/neha_tiwari.jpg' %}" class="rounded-circle" style="width: 32px; height: 32px; object-fit: cover;">
-                <div>
-                  <div class="fw-semibold text-dark small">Neha Tiwari</div>
-                  <div class="text-muted" style="font-size: 11px;">QA Engineer</div>
-                </div>
-              </div>
-              <span class="badge text-warning bg-transparent p-0 small fw-normal" style="color: #f59e0b !important;"><i class="ri-checkbox-blank-circle-fill me-1" style="font-size: 7px; color: #f59e0b;"></i>Busy</span>
-            </div>
-
-            <!-- Member 5: Vikram Singh -->
-            <div class="d-flex align-items-center justify-content-between">
-              <div class="d-flex align-items-center gap-2">
-                <input class="form-check-input mt-0" type="checkbox" name="assignees" value="5" style="border-color: #cbd5e1;">
-                <img src="{% static 'img/avatars/vikram_singh.jpg' %}" class="rounded-circle" style="width: 32px; height: 32px; object-fit: cover;">
-                <div>
-                  <div class="fw-semibold text-dark small">Vikram Singh</div>
-                  <div class="text-muted" style="font-size: 11px;">DevOps Engineer</div>
-                </div>
-              </div>
-              <span class="badge text-success bg-transparent p-0 small fw-normal"><i class="ri-checkbox-blank-circle-fill me-1" style="font-size: 7px; color: #10b981;"></i>Available</span>
-            </div>
+            {% empty %}
+            <div class="text-muted small">No active members found.</div>
+            {% endfor %}
           </div>
         </div>
 
@@ -492,51 +293,32 @@
             {% if is_edit or task.id %}Update task configuration.{% else %}Configure additional task settings.{% endif %}
           </div>
 
-          {% if not is_edit and not task.id %}
           <div class="row g-2 mb-3">
             <div class="col-6">
               <label class="form-label small fw-semibold text-dark mb-1">Task Status</label>
               <select name="status" class="form-select" style="border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13px;">
-                <option selected>● To Do</option>
-                <option>● In Progress</option>
-                <option>● Under Review</option>
+                <option value="assigned" {% if not task.status or task.status == 'assigned' %}selected{% endif %}>To Do</option>
+                <option value="in_progress" {% if task.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                <option value="submitted" {% if task.status == 'submitted' %}selected{% endif %}>Under Review</option>
+                {% if is_edit or task.id %}
+                <option value="completed" {% if task.status == 'completed' %}selected{% endif %}>Completed</option>
+                {% endif %}
               </select>
             </div>
             <div class="col-6">
               <label class="form-label small fw-semibold text-dark mb-1">Visibility</label>
               <select name="visibility" class="form-select" style="border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13px;">
-                <option selected>🔒 Project Members</option>
-                <option>🌍 Public</option>
-                <option>🔒 Private</option>
+                <option value="project_members" {% if not task.visibility or task.visibility == 'project_members' %}selected{% endif %}>Project Members</option>
+                <option value="public" {% if task.visibility == 'public' %}selected{% endif %}>Public</option>
+                <option value="private" {% if task.visibility == 'private' %}selected{% endif %}>Private</option>
               </select>
             </div>
           </div>
-          {% else %}
-          <div class="mb-3">
-            <label class="form-label small fw-semibold text-dark mb-1">Visibility</label>
-            <select name="visibility" class="form-select" style="border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13px;">
-              <option selected>🔒 Project Members</option>
-              <option>🌍 Public</option>
-              <option>🔒 Private</option>
-            </select>
-          </div>
-          {% endif %}
 
           <!-- Labels / Tags -->
           <div class="mb-3">
-            <label class="form-label small fw-semibold text-dark mb-1">{% if is_edit or task.id %}Task Tags{% else %}Labels / Tags{% endif %}</label>
-            <div class="d-flex flex-wrap gap-2 align-items-center">
-              {% if is_edit or task.id %}
-                <span class="badge px-2 py-1 text-primary fw-medium" style="background: #eef2ff; font-size: 12px; border-radius: 6px;">api <i class="ri-close-line ms-1 cursor-pointer"></i></span>
-                <span class="badge px-2 py-1 text-warning fw-medium" style="background: #fffbeb; color: #b45309 !important; font-size: 12px; border-radius: 6px;">backend <i class="ri-close-line ms-1 cursor-pointer"></i></span>
-                <span class="badge px-2 py-1 text-danger fw-medium" style="background: #fef2f2; font-size: 12px; border-radius: 6px;">testing <i class="ri-close-line ms-1 cursor-pointer"></i></span>
-              {% else %}
-                <span class="badge px-2 py-1 text-primary fw-medium" style="background: #eef2ff; font-size: 12px; border-radius: 6px;">authentication <i class="ri-close-line ms-1 cursor-pointer"></i></span>
-                <span class="badge px-2 py-1 text-warning fw-medium" style="background: #fffbeb; color: #b45309 !important; font-size: 12px; border-radius: 6px;">backend <i class="ri-close-line ms-1 cursor-pointer"></i></span>
-                <span class="badge px-2 py-1 text-danger fw-medium" style="background: #fef2f2; font-size: 12px; border-radius: 6px;">security <i class="ri-close-line ms-1 cursor-pointer"></i></span>
-              {% endif %}
-              <button type="button" class="btn btn-sm bg-white border text-secondary px-2 py-1" style="border-radius: 6px; font-size: 11px;">+ Add Tag</button>
-            </div>
+            <label class="form-label small fw-semibold text-dark mb-1">Tags</label>
+            <input type="text" name="tags" class="form-control" placeholder="e.g. backend, urgent, v1.0" value="{{ task.tags|default:'' }}" style="border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13px;">
           </div>
 
           <!-- Related Tasks -->

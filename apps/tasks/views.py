@@ -263,8 +263,18 @@ def task_create_view(request):
             initial['project'] = project_id
         form = TaskForm(initial=initial)
 
-    users = User.objects.filter(is_active=True)
-    return render(request, 'tasks/task_form.html', {'form': form, 'users': users, 'title': 'Create New Task'})
+    users = User.objects.filter(is_active=True).select_related('role').order_by('first_name')
+    projects = Project.objects.all().order_by('name')
+    departments = Department.objects.all().order_by('name')
+    categories = TaskCategory.objects.all().order_by('name')
+    return render(request, 'tasks/task_form.html', {
+        'form': form,
+        'users': users,
+        'projects': projects,
+        'departments': departments,
+        'categories': categories,
+        'title': 'Create New Task',
+    })
 
 
 @login_required
@@ -311,13 +321,19 @@ def task_edit_view(request, pk):
     else:
         form = TaskForm(instance=task)
 
-    users = User.objects.filter(is_active=True)
+    users = User.objects.filter(is_active=True).select_related('role').order_by('first_name')
+    projects = Project.objects.all().order_by('name')
+    departments = Department.objects.all().order_by('name')
+    categories = TaskCategory.objects.all().order_by('name')
     current_assignee_ids = list(task.assignees.values_list('id', flat=True))
     return render(request, 'tasks/task_form.html', {
         'form': form,
         'task': task,
         'is_edit': True,
         'users': users,
+        'projects': projects,
+        'departments': departments,
+        'categories': categories,
         'current_assignee_ids': current_assignee_ids,
         'title': f'Edit Task: {task.title}'
     })
