@@ -288,21 +288,7 @@ def project_create_view(request):
             error_list = [f"{field}: {', '.join(errs)}" for field, errs in form.errors.items()]
             messages.error(request, f"Please correct the errors: {'; '.join(error_list)}")
     else:
-        # Prepopulate with attractive defaults matching design
-        initial_dept = Department.objects.first()
-        form = ProjectForm(initial={
-            'name': 'TaskWave Mobile App Development',
-            'description': 'Develop a mobile application for TaskWave with core features including task management, notifications, team collaboration, and real-time updates.',
-            'department': initial_dept.id if initial_dept else None,
-            'category': 'mobile_app',
-            'project_key': 'TW-MOB2',
-            'priority': 'high',
-            'status': 'active',
-            'visibility': 'project_members',
-            'client': 'Internal Use',
-            'start_date': '2026-10-12',
-            'end_date': '2026-12-30',
-        })
+        form = ProjectForm()
 
     context = {
         'form': form,

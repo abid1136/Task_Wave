@@ -224,9 +224,7 @@
           <!-- Tab Content: Chat -->
           <div id="tabContentChat" class="d-none flex-column flex-grow-1 overflow-hidden">
             <div id="chatMessagesBox" class="flex-grow-1 overflow-auto p-2 border rounded mb-2 bg-light" style="font-size: 0.78rem; max-height: 190px;">
-              <div class="mb-2"><strong class="text-primary">Rahul Kumar:</strong> <span class="text-dark">Good morning everyone, welcome to the sprint sync!</span> <span class="text-muted" style="font-size: 9px;">10:01 AM</span></div>
-              <div class="mb-2"><strong class="text-success">Priya Singh:</strong> <span class="text-dark">Hi Rahul! I have uploaded the updated design assets.</span> <span class="text-muted" style="font-size: 9px;">10:03 AM</span></div>
-              <div class="mb-2"><strong class="text-purple" style="color: #9333ea;">Aman Sharma:</strong> <span class="text-dark">Backend services are ready for staging testing.</span> <span class="text-muted" style="font-size: 9px;">10:05 AM</span></div>
+              <div class="text-muted text-center py-4 small" id="emptyChatPlaceholder">No messages yet. Start the meeting chat below.</div>
             </div>
             <div class="d-flex gap-2">
               <input type="text" id="chatInputMessage" class="form-control form-control-sm" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendChatMessage()">

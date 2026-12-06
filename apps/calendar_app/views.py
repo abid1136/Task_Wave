@@ -58,8 +58,6 @@ def ensure_sample_calendar_events(user):
 
 @login_required
 def calendar_view(request):
-    ensure_sample_calendar_events(request.user)
-
     projects = Project.objects.all().order_by('name')
     members = User.objects.filter(is_active=True).order_by('first_name')
     event_types = CalendarEvent.TYPE_CHOICES

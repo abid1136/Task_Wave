@@ -133,14 +133,8 @@ def member_list_view(request):
         for p in user_projects:
             projects_data.append({
                 'name': p.name,
-                'progress': p.get_progress() if hasattr(p, 'get_progress') else 65
+                'progress': p.get_progress() if hasattr(p, 'get_progress') else 0
             })
-        if not projects_data:
-            projects_data = [
-                {'name': 'TaskWave', 'progress': 80},
-                {'name': 'College Portal', 'progress': 65},
-                {'name': 'Mobile App', 'progress': 40},
-            ]
 
         tasks_data = []
         for t in assigned_tasks[:5]:

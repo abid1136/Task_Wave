@@ -5,6 +5,8 @@ from django.utils import timezone
 from apps.overtime.models import OvertimeRequest
 from apps.overtime.forms import OvertimeRequestForm
 from apps.audit.middleware import log_activity
+from apps.departments.models import Department
+from apps.projects.models import Project
 
 
 @login_required
@@ -13,21 +15,37 @@ def overtime_list_view(request):
     is_approver = user.is_superuser or (user.role and user.role.name in ['Administrator', 'Project Manager', 'Team Lead'])
 
     if is_approver:
-        requests_list = OvertimeRequest.objects.select_related('employee', 'department', 'project').all()
+        base_qs = OvertimeRequest.objects.select_related('employee', 'department', 'project').all()
     else:
-        requests_list = OvertimeRequest.objects.filter(employee=user).select_related('department', 'project')
+        base_qs = OvertimeRequest.objects.filter(employee=user).select_related('department', 'project')
 
+    requests_list = base_qs
     status_filter = request.GET.get('status')
     if status_filter:
         requests_list = requests_list.filter(status=status_filter)
+
+    total_hours = sum((r.requested_hours or 0) for r in base_qs)
+    approved_hours = sum((r.approved_hours or r.requested_hours or 0) for r in base_qs.filter(status='approved'))
+    pending_hours = sum((r.requested_hours or 0) for r in base_qs.filter(status='pending'))
+    rejected_hours = sum((r.requested_hours or 0) for r in base_qs.filter(status='rejected'))
 
     form = OvertimeRequestForm()
 
     context = {
         'requests': requests_list,
+        'recent_requests': base_qs.order_by('-created_at')[:5],
         'form': form,
         'is_approver': is_approver,
-        'pending_count': requests_list.filter(status='pending').count(),
+        'total_count': base_qs.count(),
+        'approved_count': base_qs.filter(status='approved').count(),
+        'pending_count': base_qs.filter(status='pending').count(),
+        'rejected_count': base_qs.filter(status='rejected').count(),
+        'total_hours': total_hours,
+        'approved_hours': approved_hours,
+        'pending_hours': pending_hours,
+        'rejected_hours': rejected_hours,
+        'departments': Department.objects.all().order_by('name'),
+        'projects': Project.objects.all().order_by('name'),
     }
     return render(request, 'overtime/overtime_list.html', context)
 
