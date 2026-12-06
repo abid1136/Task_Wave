@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib import messages
 from django.utils import timezone
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.urls import reverse
 from django.conf import settings
 from datetime import timedelta
@@ -43,7 +44,13 @@ def login_view(request):
             # Log login
             log_activity(user, 'logged_in', 'Authentication', object_repr='User login', request=request)
             
-            next_url = request.GET.get('next') or 'core:dashboard'
+            next_url = request.GET.get('next')
+            if not next_url or not url_has_allowed_host_and_scheme(
+                url=next_url,
+                allowed_hosts={request.get_host()},
+                require_https=request.is_secure(),
+            ):
+                next_url = 'core:dashboard'
             return redirect(next_url)
         else:
             messages.error(request, 'Invalid email or password. Please try again.')
@@ -90,7 +97,8 @@ def forgot_password_view(request):
             expires = timezone.now() + timedelta(hours=24)
             PasswordReset.objects.create(user=user, token=token, expires_at=expires)
             # In dev, store token in session to make testing effortless
-            request.session['dev_reset_token'] = token
+            if settings.DEBUG:
+                request.session['dev_reset_token'] = token
         
         request.session['reset_email_sent_to'] = email
         return redirect('accounts:reset_link_sent')
@@ -100,7 +108,7 @@ def forgot_password_view(request):
 
 def reset_link_sent_view(request):
     email = request.session.get('reset_email_sent_to', 'your email')
-    dev_token = request.session.get('dev_reset_token', None)
+    dev_token = request.session.get('dev_reset_token', None) if settings.DEBUG else None
     return render(request, 'accounts/reset_link_sent.html', {'email': email, 'dev_token': dev_token})
 
 
@@ -174,8 +182,9 @@ def oauth_login_view(request, provider):
     google_client_id = getattr(settings, 'GOOGLE_CLIENT_ID', '').strip()
     microsoft_client_id = getattr(settings, 'MICROSOFT_CLIENT_ID', '').strip()
 
-    # If real credentials exist and user didn't explicitly request dev mode
-    if provider == 'google' and google_client_id and not request.GET.get('demo'):
+    # If real credentials exist and user didn't explicitly request dev mode (dev mode only allowed when DEBUG=True)
+    allow_demo = settings.DEBUG and bool(request.GET.get('demo'))
+    if provider == 'google' and google_client_id and not allow_demo:
         redirect_uri = request.build_absolute_uri(reverse('accounts:oauth_callback', args=['google']))
         params = {
             'client_id': google_client_id,
@@ -187,7 +196,7 @@ def oauth_login_view(request, provider):
         }
         return redirect(f"https://accounts.google.com/o/oauth2/v2/auth?{urllib.parse.urlencode(params)}")
 
-    if provider == 'microsoft' and microsoft_client_id and not request.GET.get('demo'):
+    if provider == 'microsoft' and microsoft_client_id and not allow_demo:
         tenant = getattr(settings, 'MICROSOFT_TENANT_ID', 'common') or 'common'
         redirect_uri = request.build_absolute_uri(reverse('accounts:oauth_callback', args=['microsoft']))
         params = {
@@ -198,6 +207,10 @@ def oauth_login_view(request, provider):
             'response_mode': 'query',
         }
         return redirect(f"https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize?{urllib.parse.urlencode(params)}")
+
+    if not settings.DEBUG:
+        messages.error(request, f'{provider.title()} SSO is not configured.')
+        return redirect('accounts:login')
 
     # Development / Demo SSO Mode
     users = User.objects.filter(is_active=True).select_related('role').order_by('id')
@@ -223,7 +236,11 @@ def oauth_login_view(request, provider):
 
 
 def oauth_demo_login_view(request, provider):
-    """Logs in as the selected demo user with an informative SSO badge."""
+    """Logs in as the selected demo user with an informative SSO badge (DEBUG mode only)."""
+    if not settings.DEBUG:
+        messages.error(request, 'Demo SSO login is disabled in production.')
+        return redirect('accounts:login')
+
     provider = provider.lower()
     user_id = request.POST.get('user_id') or request.GET.get('user_id')
 

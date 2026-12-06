@@ -143,3 +143,21 @@ class TaskWaveCoreWorkflowTests(TestCase):
 
         resp_roles = self.client.get(reverse('users:roles_list'))
         self.assertEqual(resp_roles.status_code, 302)
+
+    def test_login_open_redirect_blocked(self):
+        response = self.client.post(
+            f"{reverse('accounts:login')}?next=https://evil.example.com",
+            {'email': 'testadmin@taskwave.io', 'password': 'TestPassword123!'},
+        )
+        self.assertRedirects(response, reverse('core:dashboard'), fetch_redirect_response=False)
+
+    def test_demo_sso_blocked_when_debug_false(self):
+        with self.settings(DEBUG=False):
+            resp = self.client.get(reverse('accounts:oauth_demo_login', args=['google']))
+            self.assertRedirects(resp, reverse('accounts:login'), fetch_redirect_response=False)
+            self.assertNotIn('_auth_user_id', self.client.session)
+
+    def test_forgot_password_does_not_leak_token_when_debug_false(self):
+        with self.settings(DEBUG=False):
+            self.client.post(reverse('accounts:forgot_password'), {'email': 'testadmin@taskwave.io'})
+            self.assertNotIn('dev_reset_token', self.client.session)
