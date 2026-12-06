@@ -164,7 +164,7 @@ def inbox_view(request):
         'shared_files': shared_files,
         'all_users': all_users,
         'total_unread': total_unread_all,
-        'last_message_id': messages_list.last().id if messages_list.exists() else 0,
+        'last_message_id': messages_list.last().id if (hasattr(messages_list, 'exists') and messages_list.exists()) else (messages_list[-1].id if messages_list else 0),
     }
     return render(request, 'messaging/inbox.html', context)
 

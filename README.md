@@ -132,19 +132,17 @@ Navigate to [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser.
 
 ---
 
-## 🔑 Demo Credentials
+## 🔑 Team Accounts
 
-All seed accounts use the password: `TaskWave2026!`
+Default password for newly seeded accounts: `TaskWave2026!`
 
-| Role | Email | Password | Access Scope |
+| Name | Role | Email | Access Scope |
 |---|---|---|---|
-| **Administrator** | `admin@taskwave.io` | `TaskWave2026!` | Full administrative access, audit logs, user provisioning, system settings |
-| **Project Manager** | `pm.sarah@taskwave.io` | `TaskWave2026!` | Project creation, task assignment, review decisions, department overviews |
-| **Team Lead** | `lead.david@taskwave.io` | `TaskWave2026!` | Task management, Kanban, review workflows, meeting scheduling |
-| **Employee** | `dev.marcus@taskwave.io` | `TaskWave2026!` | Task execution, subtask checklists, work submission, overtime filing |
-| **Employee (Design)** | `design.elena@taskwave.io` | `TaskWave2026!` | Design deliverables and UI review submissions |
-| **Employee (QA)** | `qa.priya@taskwave.io` | `TaskWave2026!` | Automated test logs and compliance tasks |
-| **Viewer** | `viewer.tom@taskwave.io` | `TaskWave2026!` | Read-only workspace inspection |
+| **Md Abid** | **Administrator** | `admin@taskwave.io` | Full administrative access, audit logs, user provisioning, system settings |
+| **Junaid** | **Project Manager** | `junaid@taskwave.io` | Project creation, task assignment, review decisions, department overviews |
+| **Maaz Saqlain** | **Team Lead** | `maaz.saqlain@taskwave.io` | Task management, Kanban, review workflows, meeting scheduling |
+| **Ibrar Ansari** | **Employee** | `ibrar.ansari@taskwave.io` | Task execution, subtask checklists, work submission, overtime filing |
+| **Abu Hasan** | **Employee** | `abu.hasan@taskwave.io` | Task execution, QA testing, overtime filing |
 
 ---
 
